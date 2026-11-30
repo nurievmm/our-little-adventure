@@ -8,8 +8,10 @@ const illustratedKeys = new Set([...story.timelineOrder.map(({ key }) => key), .
 export const isIllustratedMilestone = (event) => illustratedKeys.has(event.key);
 
 const secondaryProfessions = /\b(?:cooking|fishing|first aid)\b/i;
+const secondaryProfessionMaxSkill = 300;
 
-function isSecondaryProfessionMilestone(event) {
+function isHiddenSecondaryProfessionMilestone(event) {
+  if (event.cap === secondaryProfessionMaxSkill) return false;
   if (event.skill) return secondaryProfessions.test(event.skill);
   return event.kind === 'legacy' && secondaryProfessions.test(event.title + ' ' + (event.description ?? ''));
 }
@@ -204,7 +206,7 @@ export function journeyMilestones(heroes, snapshot) {
   const legacy = legacyMilestones(snapshot?.legacy);
   const bosses = bossMilestones(snapshot?.bossMatches);
   const events = [...legacy, ...bosses, ...heroes.flatMap((hero) => powerMilestones(hero, snapshot, records, legacy))];
-  const visibleEvents = events.filter((event) => !isSecondaryProfessionMilestone(event));
+  const visibleEvents = events.filter((event) => !isHiddenSecondaryProfessionMilestone(event));
   const ordered = new Map(sortMilestones(visibleEvents).map((event) => [event.key, event]));
   const curated = [];
   for (const { key, by, hideDate } of story.timelineOrder) {
