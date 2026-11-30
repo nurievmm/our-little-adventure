@@ -7,13 +7,11 @@ export const accountOf = (hero) => accountByHero.get(hero) ?? hero;
 const illustratedKeys = new Set([...story.timelineOrder.map(({ key }) => key), ...story.illustratedMilestones]);
 export const isIllustratedMilestone = (event) => illustratedKeys.has(event.key);
 
-const secondaryProfessions = /\b(?:cooking|fishing|first aid)\b/i;
-const secondaryProfessionMaxSkill = 300;
+const professions = /\b(?:alchemy|blacksmithing|enchanting|engineering|herbalism|leatherworking|mining|skinning|tailoring|cooking|fishing|first aid)\b/i;
 
-function isHiddenSecondaryProfessionMilestone(event) {
-  if (event.cap === secondaryProfessionMaxSkill) return false;
-  if (event.skill) return secondaryProfessions.test(event.skill);
-  return event.kind === 'legacy' && secondaryProfessions.test(event.title + ' ' + (event.description ?? ''));
+function isHiddenProfessionAchievement(event) {
+  if (story.professionCaps.includes(event.cap)) return false;
+  return Boolean(event.skill) || professions.test(event.title + ' ' + (event.description ?? ''));
 }
 
 const dateValue = (value) => Date.parse(value);
@@ -80,12 +78,11 @@ function legacyMilestones(legacy) {
     return at && [accountOf(event.members[0]), event.id, at].join('/');
   };
   return [...mergeTimed(story.legacy, legacy, keyOf)]
-    .filter(([, event]) => event.level !== 25 && event.cap !== 75)
+    .filter(([, event]) => event.level !== 25 && !isHiddenProfessionAchievement(event))
     .filter(([, event]) => !/\bspelunker\b/i.test(event.title))
     .filter(([, event]) => event.id !== 62004 || !event.members.includes('Chipson Bomfrey'))
     .map(([key, event]) => ({
       ...event,
-      title: event.cap === 150 && event.skill ? event.skill + ' ' + event.cap : event.title,
       key: 'legacy/' + key,
       kind: 'legacy',
     }));
@@ -215,8 +212,7 @@ export function journeyMilestones(heroes, snapshot) {
   const legacy = legacyMilestones(snapshot?.legacy);
   const bosses = bossMilestones(snapshot?.bossMatches);
   const events = [...legacy, ...bosses, ...heroes.flatMap((hero) => powerMilestones(hero, snapshot, records, legacy))];
-  const visibleEvents = events.filter((event) => !isHiddenSecondaryProfessionMilestone(event));
-  const ordered = new Map(sortMilestones(visibleEvents).map((event) => [event.key, event]));
+  const ordered = new Map(sortMilestones(events).map((event) => [event.key, event]));
   const curated = [];
   for (const { key, by, hideDate } of story.timelineOrder) {
     const event = ordered.get(key);
