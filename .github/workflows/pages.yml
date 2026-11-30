@@ -54,6 +54,7 @@ jobs:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           node --input-type=module <<'JS'
+          import { createHash } from 'node:crypto';
           import { appendFile } from 'node:fs/promises';
           import { setTimeout } from 'node:timers/promises';
 
@@ -98,9 +99,11 @@ jobs:
           }
 
           const identity = await request(env.ACTIONS_ID_TOKEN_REQUEST_URL, env.ACTIONS_ID_TOKEN_REQUEST_TOKEN);
+          // Scheduled builds can contain fresh game data for the same commit.
+          const buildVersion = createHash('sha1').update(env.GITHUB_SHA + '/' + artifactId).digest('hex');
           const release = await request(endpoint, env.GH_TOKEN, {
             artifact_id: artifactId,
-            pages_build_version: env.GITHUB_SHA,
+            pages_build_version: buildVersion,
             oidc_token: identity.value,
           });
           if (!release.id) throw new Error('GitHub Pages did not return a deployment ID.');

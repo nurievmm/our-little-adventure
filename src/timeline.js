@@ -128,6 +128,14 @@ function powerMilestones(hero, snapshot, records, legacy) {
   for (const { name } of hero.skills ?? (hero.profession ? [hero.profession] : [])) skillNames.add(name);
   for (const event of records.values()) {
     if (!event.key.startsWith(prefix)) continue;
+    if (event.reputation) {
+      events.push({
+        ...observationDate(event),
+        key: hero.name + '/reputation/' + event.reputation.id, kind: 'reputation', hero,
+        title: 'Max reputation with ' + event.reputation.name,
+      });
+      continue;
+    }
     const suffix = event.key.slice(prefix.length);
     const separator = suffix.lastIndexOf('-');
     if (separator > 0 && story.professionCaps.includes(Number(suffix.slice(separator + 1)))) {

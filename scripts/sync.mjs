@@ -79,6 +79,26 @@ function readEquipment(payload) {
   });
 }
 
+function readReputations(payload) {
+  if (!Array.isArray(payload?.reputations)) return undefined;
+  return payload.reputations.flatMap(({ faction, standing }) => {
+    const name = nameOf(faction?.name);
+    if (!name || !Number.isInteger(faction.id) || !standing) return [];
+    const exalted = standing.tier === 7 || nameOf(standing.name) === 'Exalted';
+    let maxed = false;
+    if (exalted) {
+      const { value, max, raw } = standing;
+      // The standard Exalted bar stops at 999/1000 (42,999 total).
+      if (Number.isFinite(value) && max > 0) {
+        maxed = value >= max || (max === 1000 && value === 999);
+      } else {
+        maxed = Number.isFinite(raw) ? raw >= 42999 : undefined;
+      }
+    }
+    return [{ id: faction.id, name, maxed }];
+  });
+}
+
 function timestamp(value) {
   if (!Number.isFinite(value) || value <= 0) return undefined;
   const date = new Date(value < 1e12 ? value * 1000 : value);
@@ -163,7 +183,7 @@ async function refresh(entry, previous, token, fetchedAt) {
     return { hero: previous ?? entry, refreshed: false };
   }
   const prior = previous?.characterId === profile.id ? previous : undefined;
-  const [media, professions, mounts, equipment, pvp, achievements, counters] = await Promise.all([
+  const [media, professions, mounts, equipment, pvp, achievements, counters, reputation] = await Promise.all([
     optionalProfileData(path + '/character-media', token),
     optionalProfileData(path + '/professions', token),
     optionalProfileData(path + '/collections/mounts', token),
@@ -171,9 +191,11 @@ async function refresh(entry, previous, token, fetchedAt) {
     optionalProfileData(path + '/pvp-summary', token),
     optionalProfileData(path + '/achievements', token),
     optionalProfileData(path + '/achievements/statistics', token),
+    optionalProfileData(path + '/reputations', token),
   ]);
   const asset = (key) => renderUrl(media?.assets?.find((entry) => entry.key === key)?.value);
   const skills = professions ? readProfessions(professions) : prior?.skills;
+  const reputations = readReputations(reputation);
   const hero = {
     ...entry,
     characterId: profile.id,
@@ -187,6 +209,8 @@ async function refresh(entry, previous, token, fetchedAt) {
     observedAt: fetchedAt,
     skillsObservedAt: professions ? fetchedAt : prior?.skillsObservedAt,
     pvpObservedAt: Number.isInteger(pvp?.honorable_kills) ? fetchedAt : prior?.pvpObservedAt,
+    reputationsObservedAt: reputations ? fetchedAt : prior?.reputationsObservedAt,
+    reputations: reputations ?? prior?.reputations,
     gear: equipment ? readEquipment(equipment) : prior?.gear,
     honorableKills: Number.isInteger(pvp?.honorable_kills) ? pvp.honorable_kills : prior?.honorableKills,
     skills,
@@ -227,6 +251,22 @@ function transitions(previous, current) {
   return events;
 }
 
+function reputationMilestones(previous, current) {
+  if (!current.characterId || !current.reputationsObservedAt) return [];
+  const prior = previous?.characterId === current.characterId ? previous : undefined;
+  return (current.reputations ?? []).flatMap(({ id, name, maxed }) => {
+    if (!maxed) return [];
+    const before = prior?.reputations?.find((entry) => entry.id === id);
+    return [{
+      key: current.characterId + '/reputation/' + id,
+      name: current.name,
+      reputation: { id, name },
+      observedAt: current.reputationsObservedAt,
+      observedAfter: before?.maxed === false ? prior.reputationsObservedAt : undefined,
+    }];
+  });
+}
+
 async function sync() {
   const [token, previous] = await Promise.all([accessToken(), previousSnapshot()]);
   const byName = new Map(previous.heroes?.map((hero) => [hero.name, hero]));
@@ -251,11 +291,14 @@ async function sync() {
   const seen = new Set(milestones.map((event) => event.key));
   const observed = [];
   for (const hero of heroes) {
-    for (const [kind, text, gear, after] of transitions(byName.get(hero.name), hero)) {
-      const key = hero.characterId + '/' + kind;
-      if (!seen.has(key)) {
-        seen.add(key);
-        observed.push({ key, name: hero.name, text, observedAt: fetchedAt, observedAfter: after, gear });
+    const prior = byName.get(hero.name);
+    const changes = transitions(prior, hero).map(([kind, text, gear, after]) => ({
+      key: hero.characterId + '/' + kind, name: hero.name, text, observedAt: fetchedAt, observedAfter: after, gear,
+    }));
+    for (const event of [...changes, ...reputationMilestones(prior, hero)]) {
+      if (!seen.has(event.key)) {
+        seen.add(event.key);
+        observed.push(event);
       }
     }
   }
@@ -270,7 +313,9 @@ async function sync() {
     legacy, legacyCatalog, bossMatches,
   };
   await writeFile(target, JSON.stringify(snapshot, null, 2) + '\n');
+  const reputationsSynced = heroes.filter((hero) => hero.reputationsObservedAt === fetchedAt).length;
   console.log('Refreshed ' + syncedCount + '/' + roster.length + ' profiles and observed ' + observed.length + ' new milestones.');
+  console.log('Refreshed faction reputations for ' + reputationsSynced + '/' + roster.length + ' characters.');
 }
 
 await sync();
