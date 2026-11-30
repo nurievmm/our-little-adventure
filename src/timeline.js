@@ -81,6 +81,7 @@ function legacyMilestones(legacy) {
   };
   return [...mergeTimed(story.legacy, legacy, keyOf)]
     .filter(([, event]) => event.level !== 25 && event.cap !== 75)
+    .filter(([, event]) => !/\bspelunker\b/i.test(event.title))
     .filter(([, event]) => event.id !== 62004 || !event.members.includes('Chipson Bomfrey'))
     .map(([key, event]) => ({
       ...event,

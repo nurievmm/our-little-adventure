@@ -99,7 +99,7 @@ function Party({ event, portraits }) {
 
 function EventDetails({ event, hasPainting }) {
   if (event.kind === 'boss' || event.kind === 'legacy') {
-    const showDescription = event.kind === 'legacy' && event.id !== 62031
+    const showDescription = event.kind === 'legacy'
       && event.description && !/^Reached \d+ skill in /i.test(event.description);
     return <>
       {showDescription && <p>{event.description}</p>}

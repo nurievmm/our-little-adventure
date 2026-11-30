@@ -63,7 +63,6 @@ export function eventPainting(event, roster) {
   if (event.kind === 'pvp') return painting('pvp-' + slug(event.hero.name));
   if (event.kind === 'level') return heroPainting(event.hero.name, event.level);
   if (event.kind === 'profession') return professionPainting(event.hero, event.skill, event.cap);
-  if (event.id === 62031) return painting('spelunker');
   const heroes = event.members.map((name) => roster.get(name)).filter(Boolean);
   if (event.skill) return heroes.map((hero) => professionPainting(hero, event.skill, event.cap)).find(Boolean);
   const hero = heroes.find(({ className }) => className === event.className) ?? heroes[0];
