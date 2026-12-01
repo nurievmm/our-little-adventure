@@ -13,6 +13,13 @@
     "rows": 2,
     "width": 1440
   },
+  "blackfathom-akumai": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "70cf0e231f",
+    "rows": 1,
+    "width": 1536
+  },
   "chipson-bomfrey": {
     "columns": 2,
     "height": 960,
@@ -316,12 +323,26 @@
     "rows": 1,
     "width": 1280
   },
+  "pvp-allison-burgerrs": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "208b280bd9",
+    "rows": 1,
+    "width": 1536
+  },
   "pvp-classic-schmosby": {
     "columns": 1,
     "height": 853,
     "revision": "92d42a6cdb",
     "rows": 1,
     "width": 1280
+  },
+  "pvp-dargor-springhill": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "3d7b8a41a3",
+    "rows": 1,
+    "width": 1536
   },
   "pvp-lailah-shemesh": {
     "columns": 1,
@@ -518,6 +539,13 @@
     "revision": "d24e0da54d",
     "rows": 1,
     "width": 960
+  },
+  "work-chipson-bomfrey-cooking-300": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "45cc30d899",
+    "rows": 1,
+    "width": 1536
   },
   "work-chipson-bomfrey-engineering-150": {
     "columns": 1,
