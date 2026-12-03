@@ -47,6 +47,13 @@
     "rows": 1,
     "width": 720
   },
+  "classic-schmosby-level30": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "f6ac468493",
+    "rows": 1,
+    "width": 1536
+  },
   "dargor-springhill-level10": {
     "columns": 1,
     "height": 480,
