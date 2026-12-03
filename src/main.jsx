@@ -19,10 +19,6 @@ const precise = new Intl.DateTimeFormat('en-GB', {
 });
 const firstVisibleDate = Date.parse('2026-11-15T18:00:00+02:00');
 const isVisibleDate = (value) => validTime(value) && Date.parse(value) >= firstVisibleDate;
-const hiddenGearMilestones = new Set([
-  'Graag Gogkhilghak/level/20',
-  'Lioren Aurelith/level/30',
-]);
 
 function EventTime({ event }) {
   if (event.hideDate) return null;
@@ -102,19 +98,13 @@ function Party({ event, portraits }) {
 }
 
 function EventDetails({ event, hasPainting }) {
-  if (event.kind === 'boss' || event.kind === 'legacy') {
-    const showDescription = event.kind === 'legacy'
-      && event.description && !/^Reached \d+ skill in /i.test(event.description);
-    return <>
-      {showDescription && <p>{event.description}</p>}
-      <Party event={event} portraits={!hasPainting} />
-    </>;
-  }
-  if (event.kind !== 'level' || hiddenGearMilestones.has(event.key)) return null;
-  const gear = event.gear?.filter(({ slot }) => ['MAIN_HAND', 'OFF_HAND', 'CHEST'].includes(slot));
-  return gear?.length > 0
-    ? <p className="gear">Gear at sync · {gear.map(({ name }) => name).join(' · ')}</p>
-    : null;
+  if (event.kind !== 'boss' && event.kind !== 'legacy') return null;
+  const showDescription = event.kind === 'legacy'
+    && event.description && !/^Reached \d+ skill in /i.test(event.description);
+  return <>
+    {showDescription && <p>{event.description}</p>}
+    <Party event={event} portraits={!hasPainting} />
+  </>;
 }
 
 function MilestoneScreenshot({ screenshot, title }) {

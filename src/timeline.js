@@ -119,7 +119,6 @@ function powerMilestones(hero, snapshot, records, legacy) {
     events.push({
       ...milestoneDate(historical, recorded),
       key: hero.name + '/level/' + level, kind: 'level', hero, level, title: 'Level ' + level,
-      gear: recorded?.gear,
     });
   }
   const skillNames = new Set(archive.flatMap(({ profile }) => Object.keys(profile.skills ?? {})));
