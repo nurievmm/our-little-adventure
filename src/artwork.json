@@ -450,10 +450,10 @@
   },
   "tauren": {
     "columns": 1,
-    "height": 853,
-    "revision": "bdda02fa51",
+    "height": 1024,
+    "revision": "055a266dc8",
     "rows": 1,
-    "width": 1280
+    "width": 1536
   },
   "undead": {
     "columns": 1,
