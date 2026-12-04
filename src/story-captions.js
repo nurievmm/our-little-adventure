@@ -1,3 +1,10 @@
+export const openingLines = {
+  undead: 'Three adventurers set out from the ruins.',
+  skyborne: 'Their journey began high above the clouds.',
+  tauren: 'The trail began in the grasslands of Mulgore.',
+  'orcs-trolls': 'They gathered by the fire before setting out.',
+};
+
 // Label positions are percentages of each finished dungeon painting.
 export const encounterCaptions = {
   'ragefire-1': {

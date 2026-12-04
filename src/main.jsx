@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
-import { encounterCaptions, milestoneCaption, rightCaptionScenes } from './story-captions.js';
+import { encounterCaptions, milestoneCaption, openingLines, rightCaptionScenes } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useSceneMotion } from './useSceneMotion.js';
 import './style.css';
@@ -83,6 +83,7 @@ function Creation() {
               <h3>{name}</h3>
             </li>)}
           </ul>
+          <p className="formation-story">{openingLines[art]}</p>
         </figcaption>
       </figure>;
     })}
