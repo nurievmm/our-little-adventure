@@ -149,6 +149,25 @@
         "Classic Schmosby",
         "Lioren Aurelith"
       ]
+    },
+    {
+      "id": 15028,
+      "dungeon": "Wailing Caverns",
+      "boss": "Mutanus the Devourer",
+      "at": "2026-11-26T23:22:38.000Z",
+      "screenshot": {
+        "file": "screenshots/after-mutanus-nov26.webp",
+        "alt": "Aloy Cosem, Edou Khil, Graag Gogkhilghak, Lailah Shemesh, and Saar Oathwell gather after defeating Mutanus the Devourer in Wailing Caverns.",
+        "width": 2560,
+        "height": 1440
+      },
+      "members": [
+        "Aloy Cosem",
+        "Edou Khil",
+        "Graag Gogkhilghak",
+        "Lailah Shemesh",
+        "Saar Oathwell"
+      ]
     }
   ],
   "accounts": [
