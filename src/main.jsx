@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
+import { encounterCaptions, milestoneCaption } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useSceneMotion } from './useSceneMotion.js';
 import './style.css';
@@ -88,23 +89,16 @@ function Creation() {
   </section>;
 }
 
-function Party({ event, portraits }) {
-  return <div className="story-party">
-    {event.members.map((name) => <div key={name}>
-      {portraits && <StoryArt art={heroPainting(name, 20)} />}
-      <span>{name}</span>
-    </div>)}
-  </div>;
-}
-
-function EventDetails({ event, hasPainting }) {
-  if (event.kind !== 'boss' && event.kind !== 'legacy') return null;
-  const showDescription = event.kind === 'legacy'
-    && event.description && !/^Reached \d+ skill in /i.test(event.description);
-  return <>
-    {showDescription && <p>{event.description}</p>}
-    <Party event={event} portraits={!hasPainting} />
-  </>;
+function Party({ members, positions }) {
+  const anchored = members.every((name) => positions?.[name]);
+  return <ul className={anchored ? 'story-party story-party-anchored' : 'story-party'} aria-label="Party members">
+    {members.map((name) => {
+      const style = anchored
+        ? { '--name-x': positions[name][0] + '%', '--name-y': positions[name][1] + '%' }
+        : undefined;
+      return <li key={name} style={style}>{name}</li>;
+    })}
+  </ul>;
 }
 
 function MilestoneScreenshot({ screenshot, title }) {
@@ -149,23 +143,26 @@ function Scene({ event, roster }) {
   const painting = eventPainting(event, roster);
   const art = painting ?? (event.hero && heroPainting(event.hero.name, event.hero.level));
   const subject = event.hero?.name ?? event.title;
+  const encounter = encounterCaptions[painting?.key];
+  const description = event.kind === 'legacy' && event.description && !/^Reached \d+ skill in /i.test(event.description)
+    ? event.description : undefined;
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
       <StoryArt art={art} />
     </div>
     <div className="milestone-frame">
       <StoryArt art={art} alt={'Illustration of ' + subject} framed />
+      <EventTime event={event} />
       <div className="milestone-copy">
         <header className="milestone-heading">
-          <EventTime event={event} />
           {event.dungeon && <p className="eyebrow">{event.dungeon}</p>}
-          <h3>{event.title}</h3>
-          {event.hero && <p className="milestone-hero">{event.hero.name}</p>}
+          <h3>{milestoneCaption(event, encounter)}</h3>
         </header>
-        <div className="milestone-details">
-          <EventDetails event={event} hasPainting={Boolean(painting)} />
+        {(description || event.screenshot) && <div className="milestone-details">
+          {description && <p>{description}</p>}
           {event.screenshot && <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />}
-        </div>
+        </div>}
+        {event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
       </div>
     </div>
   </article>;

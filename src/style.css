@@ -246,28 +246,68 @@ p { margin: 0; }
   text-shadow: var(--ink-shadow);
 }
 .milestone-frame {
+  position: relative;
   display: grid;
   width: var(--frame-width);
   min-width: 0;
+  container-type: inline-size;
 }
-.milestone-heading .event-time { margin: 0 0 12px; color: #fff5e4; font-weight: 600; }
-.milestone-heading .eyebrow { font-size: .82rem; letter-spacing: .13em; }
+.milestone-frame > .event-time {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: var(--caption-inset);
+  inset-inline-end: var(--caption-inset);
+  margin: 0;
+  color: #fff5e4;
+  font-weight: 700;
+  text-align: end;
+}
+.milestone-frame:has(> .event-time) > .story-art > .story-art-panel::after {
+  background:
+    radial-gradient(ellipse at top right, #090d14bf, transparent 56%),
+    linear-gradient(to top, #090d14dc, #090d146a 25%, transparent 54%);
+}
+.milestone-copy {
+  position: static;
+  z-index: 2;
+}
+.milestone-heading .eyebrow { font-size: .8rem; letter-spacing: .12em; }
 .milestone h3 {
-  margin: .12em 0 0; font: 600 clamp(2.35rem, 5.5vw, 5.1rem)/1 var(--display);
-  letter-spacing: -.045em; text-wrap: pretty; overflow-wrap: anywhere;
+  max-inline-size: 30ch;
+  margin: .14em 0 0;
+  font: 600 clamp(1.7rem, 3.8cqi, 3.5rem)/1.07 var(--display);
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
-.entry-level h3, .entry-profession h3 { font-size: clamp(2.12rem, 4.1vw, 3.55rem); }
-.milestone-hero { margin-top: 10px; font-size: clamp(1.08rem, 2vw, 1.45rem); font-weight: 600; }
 .milestone-details {
   display: grid;
-  gap: 10px;
-  margin-block-start: 12px;
+  gap: 6px;
+  margin-block-start: 8px;
 }
-.milestone-details:empty { display: none; }
 .milestone-details > p { max-width: 46ch; line-height: 1.5; }
-.story-party { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.story-party > div { display: flex; align-items: center; gap: 8px; font-size: .99rem; font-weight: 600; }
-.story-party .story-art { width: 46px; flex: 0 0 auto; }
+.story-party {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(.74rem, 1.7cqi, .98rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+@container (min-width: 760px) {
+  .story-party-anchored { margin: 0; }
+  .story-party-anchored > li {
+    position: absolute;
+    inset-inline-start: var(--name-x);
+    inset-block-start: var(--name-y);
+    translate: -50% -50%;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px #090d14, 0 2px 6px #090d14, 0 0 10px #090d14;
+  }
+}
 .text-milestone-entry {
   padding-inline: var(--caption-inset);
   background: var(--night);
@@ -329,15 +369,11 @@ p { margin: 0; }
   object-fit: contain;
 }
 @media (max-width: 610px), (max-height: 500px) {
-  .milestone h3 { font-size: clamp(1.5rem, 6vmin, 2.5rem); }
-  .milestone-heading .event-time { margin-bottom: 4px; }
+  .milestone h3 { font-size: clamp(1.35rem, 5.2cqi, 2.15rem); }
   .milestone-heading .eyebrow, .event-time { font-size: .73rem; }
-  .milestone-hero { margin-top: 4px; font-size: .95rem; }
   .milestone-details { gap: 4px; margin-block-start: 5px; }
   .milestone-details > p { font-size: .85rem; }
-  .story-party { gap: 3px 10px; }
-  .story-party > div { gap: 5px; font-size: .82rem; }
-  .story-party .story-art { width: 28px; }
+  .story-party { column-gap: 10px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -372,16 +408,15 @@ p { margin: 0; }
   .formation > .story-art > .story-art-panel::after,
   .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
 
-  :is(.arrival, .milestone-heading > *, .milestone-details > p, .story-party > div) {
+  :is(.arrival, .milestone-heading > *, .milestone-details > p, .story-party > li) {
     --reveal: clamp(0, calc((var(--caption-progress, 1) - var(--entry-delay, 0)) * 1.7), 1);
     opacity: calc(.58 + var(--reveal) * .42);
     transform: translateY(calc((1 - var(--reveal)) * clamp(6px, 1.7vmin, 16px)));
   }
   .milestone-heading > h3 { --entry-delay: .12; }
-  .milestone-heading > .milestone-hero,
   .arrival:nth-child(2) { --entry-delay: .22; }
   .milestone-details > p,
-  .story-party > div,
+  .story-party > li,
   .arrival:nth-child(3) { --entry-delay: .3; }
-  .story-party > div:nth-child(n + 3) { --entry-delay: .39; }
+  .story-party > li:nth-child(n + 3) { --entry-delay: .39; }
 }
