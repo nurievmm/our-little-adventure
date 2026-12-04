@@ -20,6 +20,13 @@
     "rows": 1,
     "width": 1536
   },
+  "blackfathom-akumai-dec03": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "0f31a80d7d",
+    "rows": 1,
+    "width": 1536
+  },
   "chipson-bomfrey": {
     "columns": 2,
     "height": 960,
