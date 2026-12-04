@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
-import { encounterCaptions, milestoneCaption } from './story-captions.js';
+import { encounterCaptions, milestoneCaption, rightCaptionScenes } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useSceneMotion } from './useSceneMotion.js';
 import './style.css';
@@ -144,6 +144,7 @@ function Scene({ event, roster }) {
   const art = painting ?? (event.hero && heroPainting(event.hero.name, event.hero.level));
   const subject = event.hero?.name ?? event.title;
   const encounter = encounterCaptions[painting?.key];
+  const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
   const description = event.kind === 'legacy' && event.description && !/^Reached \d+ skill in /i.test(event.description)
     ? event.description : undefined;
   return <article className="milestone">
@@ -153,7 +154,7 @@ function Scene({ event, roster }) {
     <div className="milestone-frame">
       <StoryArt art={art} alt={'Illustration of ' + subject} framed />
       <EventTime event={event} />
-      <div className="milestone-copy">
+      <div className="milestone-copy" data-caption-side={captionSide}>
         <header className="milestone-heading">
           {event.dungeon && <p className="eyebrow">{event.dungeon}</p>}
           <h3>{milestoneCaption(event, encounter)}</h3>

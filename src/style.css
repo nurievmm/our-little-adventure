@@ -271,6 +271,13 @@ p { margin: 0; }
   position: static;
   z-index: 2;
 }
+.milestone-copy[data-caption-side="right"] {
+  display: grid;
+  justify-items: end;
+  text-align: end;
+}
+.milestone-copy[data-caption-side="right"] .story-party { justify-content: end; }
+.milestone-copy[data-caption-side="right"] .screenshot-trigger { justify-self: end; }
 .milestone-heading .eyebrow { font-size: .8rem; letter-spacing: .12em; }
 .milestone h3 {
   max-inline-size: 30ch;
@@ -304,6 +311,7 @@ p { margin: 0; }
     inset-inline-start: var(--name-x);
     inset-block-start: var(--name-y);
     translate: -50% -50%;
+    font-size: clamp(.75rem, 1.28cqi, .94rem);
     white-space: nowrap;
     text-shadow: 0 1px 3px #090d14, 0 2px 6px #090d14, 0 0 10px #090d14;
   }
