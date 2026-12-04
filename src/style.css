@@ -385,6 +385,7 @@ p { margin: 0; }
   object-fit: contain;
 }
 @media (max-width: 610px), (max-height: 500px) {
+  .entry-equipment .milestone-copy { grid-area: 2 / 1; }
   .milestone h3 { font-size: clamp(1.35rem, 5.2cqi, 2.15rem); }
   .milestone-heading .eyebrow, .event-time { font-size: .73rem; }
   .milestone-details { gap: 4px; margin-block-start: 5px; }

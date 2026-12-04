@@ -60,6 +60,23 @@
     "boss/6137/2026-12-03T21:52:16.000Z"
   ],
   "creationTimes": {},
+  "manualMilestones": {
+    "boss/15028/2026-11-26T23:22:38.000Z": [
+      {
+        "key": "Lailah Shemesh/equipment/embrace-of-the-viper",
+        "kind": "equipment",
+        "dungeon": "Wailing Caverns",
+        "title": "Lailah Shemesh completes Embrace of the Viper",
+        "description": "The Belt of the Fang completes the set, and Lailah takes on her green viper form.",
+        "screenshot": {
+          "file": "screenshots/lailah-embrace-of-the-viper.webp",
+          "alt": "Lailah Shemesh in green viper form in Wailing Caverns, with the Belt of the Fang in the loot log.",
+          "width": 2560,
+          "height": 1440
+        }
+      }
+    ]
+  },
   "dungeonRuns": [
     {
       "id": 15027,

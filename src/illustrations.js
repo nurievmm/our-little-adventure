@@ -59,6 +59,7 @@ function professionPainting(hero, skill, cap) {
 }
 
 export function eventPainting(event, roster) {
+  if (event.kind === 'equipment') return { ...event.screenshot, columns: 1, rows: 1, panel: 0 };
   if (event.kind === 'boss') {
     const timestamp = new Date(event.at).toISOString();
     return painting(dungeonPaintings[event.id + '/' + timestamp]);

@@ -4,7 +4,11 @@ const accountByHero = new Map(story.accounts.flatMap((group) => group.map((hero)
 export const accountOf = (hero) => accountByHero.get(hero) ?? hero;
 
 // Curated scenes and the previously published scenes can use the existing artwork.
-const illustratedKeys = new Set([...story.timelineOrder.map(({ key }) => key), ...story.illustratedMilestones]);
+const illustratedKeys = new Set([
+  ...story.timelineOrder.map(({ key }) => key),
+  ...story.illustratedMilestones,
+  ...Object.values(story.manualMilestones).flatMap((milestones) => milestones.map(({ key }) => key)),
+]);
 export const isIllustratedMilestone = (event) => illustratedKeys.has(event.key);
 
 const professions = /\b(?:alchemy|blacksmithing|enchanting|engineering|herbalism|leatherworking|mining|skinning|tailoring|cooking|fishing|first aid)\b/i;
@@ -223,5 +227,5 @@ export function journeyMilestones(heroes, snapshot) {
       ...(hideDate && { hideDate }),
     });
   }
-  return [...curated, ...ordered.values()];
+  return [...curated, ...ordered.values()].flatMap((event) => [event, ...(story.manualMilestones[event.key] ?? [])]);
 }

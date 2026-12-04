@@ -43,8 +43,8 @@ const panelRatio = ({ width, height, columns, rows }) => (width / columns) / (he
 
 function StoryArt({ art, alt = '', eager = false, framed = false }) {
   if (!art) return null;
-  const { key, width, height, panel, columns, rows, revision } = art;
-  const src = base + 'art/paint-' + key + '.webp';
+  const { key, file, width, height, panel, columns, rows, revision } = art;
+  const src = base + (file ?? 'art/paint-' + key + '.webp');
   const ratio = panelRatio(art);
   // Ignore small rounding differences in the source dimensions.
   const needsBleed = framed && Math.abs(ratio / sceneRatio - 1) >= .01;
@@ -146,14 +146,15 @@ function Scene({ event, roster }) {
   const subject = event.hero?.name ?? event.title;
   const encounter = encounterCaptions[painting?.key];
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
-  const description = event.kind === 'legacy' && event.description && !/^Reached \d+ skill in /i.test(event.description)
+  const description = event.kind === 'equipment'
+    || (event.kind === 'legacy' && !/^Reached \d+ skill in /i.test(event.description))
     ? event.description : undefined;
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
       <StoryArt art={art} />
     </div>
     <div className="milestone-frame">
-      <StoryArt art={art} alt={'Illustration of ' + subject} framed />
+      <StoryArt art={art} alt={art?.alt ?? 'Illustration of ' + subject} framed />
       <EventTime event={event} />
       <div className="milestone-copy" data-caption-side={captionSide}>
         <header className="milestone-heading">
