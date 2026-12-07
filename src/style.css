@@ -37,6 +37,12 @@ p { margin: 0; }
 }
 .story-art-panel { position: absolute; inset: 0; }
 .viper-depth-cavern { position: absolute; inset: 0; }
+.story-stage-setting, .story-stage-subject, .story-stage-finish, .story-stage-light {
+  position: absolute;
+  inset: 0;
+}
+.story-stage-setting, .story-stage-subject, .story-stage-light { display: none; }
+.story-art .story-stage-setting img { object-fit: fill; }
 .story-art-motes, .story-art-atmosphere, .viper-depth { display: none; }
 .story-art img {
   position: absolute;
@@ -662,35 +668,48 @@ p { margin: 0; }
   .formation > .story-art > .story-art-panel::after,
   .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
 
-  :is(.arrival, .milestone-heading:not(.viper-heading) > *, .story-party > li) {
-    --reveal: clamp(0, calc((var(--caption-progress, 1) - var(--entry-delay, .3)) / var(--reveal-span, .24)), 1);
+  .story-stage-setting, .story-stage-subject, .story-stage-light { display: block; pointer-events: none; }
+  .story-stage-setting { background: var(--scene-tint) var(--scene-art, url('/art/valley.jpg')) center / cover; }
+  .story-stage-light {
+    mix-blend-mode: screen;
+    background:
+      radial-gradient(ellipse 29% 21% at var(--light-x) var(--light-y),
+        color-mix(in srgb, var(--accent, #f8d69c) 31%, transparent), transparent),
+      radial-gradient(ellipse 35% 12% at 61% 74%,
+        color-mix(in srgb, var(--accent, #f8d69c) 14%, transparent), transparent);
+    z-index: 1;
+  }
+  .staged-scene .story-art-bleed { opacity: var(--stage-progress, 0); }
+  .staged-scene .story-art:not([data-art-effect="viper"]) {
+    --detail-progress: clamp(0, calc((var(--stage-progress, 0) - .61) / .31), 1);
+    --scene-light: min(calc(var(--detail-progress) * 2), calc((1 - var(--detail-progress)) * 2));
+  }
+  .staged-scene .story-art:not([data-art-effect="viper"]) .story-art-atmosphere {
+    --drift: clamp(0, calc((var(--stage-progress, 0) - .62) / .36), 1);
+  }
+  .staged-scene :is(.arrival, .story-party > li, .milestone-frame > .event-time) {
+    --reveal: clamp(0, calc((var(--stage-progress, 0) - var(--entry-delay, .86)) / .09), 1);
     opacity: var(--reveal);
     transform: translateY(calc((1 - var(--reveal)) * clamp(3px, 1.05vmin, 10px)));
   }
-  .milestone-heading:not(.viper-heading) > h3 {
-    clip-path: inset(-.2em -.45em calc((1 - var(--reveal)) * 106% - .2em) -.45em);
-  }
-  .milestone-heading > h3 { --entry-delay: .37; }
-  .arrival, .story-party > li { --entry-delay: .63; --reveal-span: .17; }
-  .arrival:nth-child(2) { --entry-delay: .71; }
-  .arrival:nth-child(3) { --entry-delay: .79; }
+  .staged-scene .arrival:nth-child(2) { --entry-delay: .88; }
+  .staged-scene .arrival:nth-child(3) { --entry-delay: .9; }
+  .staged-scene .milestone-frame > .event-time { --entry-delay: .82; }
   @container (min-width: 760px) {
-    .story-party-anchored > li { --entry-delay: calc(.61 + var(--name-order) * .05); }
+    .staged-scene .story-party-anchored > li { --entry-delay: calc(.86 + var(--name-order) * .01); }
   }
-  .milestone-frame:focus-within .milestone-copy {
-    --caption-progress: 1;
-  }
+  .milestone-frame:focus-within .milestone-copy { --stage-progress: 1; }
 }
 
-.viper-heading .screenshot-dialog { pointer-events: auto; }
-.milestone-frame:focus-within .viper-heading {
+.motion-heading .screenshot-dialog { pointer-events: auto; }
+.milestone-frame:focus-within .motion-heading {
   opacity: 1 !important;
   transform: none !important;
   pointer-events: auto !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .viper-depth-cavern { transform: none !important; }
-  .viper-heading {
+  .motion-heading, .story-stage-finish {
     opacity: 1 !important;
     transform: none !important;
     pointer-events: auto !important;

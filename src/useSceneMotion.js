@@ -27,13 +27,28 @@ function captionProgress(scene, bounds, height, pageBottom, paintingBounds) {
   return clampProgress((height - bounds.bottom + lead) / (lead + tail));
 }
 
-export function useSceneMotion(journal, ready, viperProgress) {
+function stageProgress(bounds, height, pageBottom, caption, paintingBounds, first, viper) {
+  if (viper || bounds.height - paintingBounds.height > 1) return caption;
+  if (first) {
+    return clampProgress(-bounds.top / Math.min(bounds.height * .28, height * .21));
+  }
+  const visibleLine = Math.min(height * .85, bounds.height * .76);
+  const readingLine = height - bounds.height + Math.min(18, bounds.height * .06);
+  const revealDistance = Math.max(visibleLine - readingLine, Math.min(height * .58, bounds.height * .53));
+  // Short final scenes can stay low in the viewport when the page runs out.
+  const finalTop = bounds.top + height - pageBottom;
+  const endShift = Math.max(0, finalTop - (visibleLine - revealDistance));
+  return clampProgress((visibleLine + endShift - bounds.top) / revealDistance);
+}
+
+export function useSceneMotion(journal, ready, registry) {
   useEffect(() => {
     if (!ready || !('IntersectionObserver' in window)) return;
 
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const scenes = journal.current.querySelectorAll('.formation, .timeline-entry');
     const viperScene = journal.current.querySelector('.viper-depth')?.closest('.timeline-entry');
+    const firstScene = journal.current.querySelector('.formation');
     const nearby = new Set();
     let frame = 0;
 
@@ -46,20 +61,23 @@ export function useSceneMotion(journal, ready, viperProgress) {
         const paintingBounds = scene.hasAttribute('data-scene-hold')
           ? scene.firstElementChild.getBoundingClientRect()
           : bounds;
+        const caption = captionProgress(scene, bounds, height, pageBottom, paintingBounds);
         return {
           scene,
+          stage: stageProgress(bounds, height, pageBottom, caption, paintingBounds, scene === firstScene, scene === viperScene),
           entrance: edgeStrength(paintingBounds.top, height),
           exit: edgeStrength(paintingBounds.bottom, height),
           progress: clampProgress((height - bounds.top) / (height + bounds.height)),
-          caption: captionProgress(scene, bounds, height, pageBottom, paintingBounds),
+          caption,
         };
       });
-      for (const { scene, progress, caption, entrance, exit } of positions) {
+      for (const { scene, progress, caption, stage, entrance, exit } of positions) {
         scene.style.setProperty('--scene-entrance', entrance);
         scene.style.setProperty('--scene-exit', exit);
         scene.style.setProperty('--scene-progress', progress);
         scene.style.setProperty('--caption-progress', caption);
-        if (scene === viperScene) viperProgress.set(caption);
+        scene.style.setProperty('--stage-progress', stage);
+        registry.get(scene.dataset.readingStop)?.set(stage);
       }
     }
 
@@ -98,5 +116,5 @@ export function useSceneMotion(journal, ready, viperProgress) {
       stop();
       preference.removeEventListener('change', syncPreference);
     };
-  }, [journal, ready, viperProgress]);
+  }, [journal, ready, registry]);
 }
