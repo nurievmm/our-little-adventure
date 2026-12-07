@@ -36,6 +36,7 @@ p { margin: 0; }
   overflow: clip;
 }
 .story-art-panel { position: absolute; inset: 0; }
+.story-art-motes { display: none; }
 .story-art img {
   position: absolute;
   width: calc(100% * var(--art-columns));
@@ -497,6 +498,40 @@ p { margin: 0; }
     opacity: calc(var(--detail-light) * .84);
     transform: scale(calc(.82 + var(--detail-progress) * .3));
   }
+  .milestone-frame > [data-art-effect="hearth"] > .story-art-panel::before {
+    inset: 29% 56% 30% 0;
+    background: radial-gradient(ellipse at 39% 66%, #ffd09a79, #d86c2633 34%, transparent 68%);
+    mix-blend-mode: screen;
+    opacity: calc(var(--detail-light) * .72);
+    transform: translateY(calc(var(--detail-progress) * -10%));
+  }
+  :is([data-art-effect="ember"], [data-art-effect="lava"], [data-art-effect="viper"],
+      [data-art-effect="holy-light"], [data-art-effect="hearth"]) .story-art-motes {
+    --mote-color: #ffce7e;
+    display: block;
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: var(--mote-x);
+    inset-block-start: var(--mote-y);
+    inline-size: 15%;
+    block-size: 26%;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 30% 73%, var(--mote-color) 0, transparent 2px),
+      radial-gradient(circle at 67% 38%, var(--mote-color) 0, transparent 1.5px),
+      radial-gradient(circle at 52% 64%, var(--mote-color) 0, transparent 2.4px),
+      radial-gradient(circle at 41% 52%, var(--mote-color) 0, transparent 1.3px),
+      radial-gradient(circle at 73% 80%, var(--mote-color) 0, transparent 1.7px);
+    mix-blend-mode: screen;
+    opacity: calc(var(--detail-light) * .94);
+    transform: translate(calc(-50% + var(--detail-progress) * 13%),
+      calc(-50% - var(--detail-progress) * 34%)) scale(calc(.85 + var(--detail-progress) * .25));
+  }
+  [data-art-effect="ember"] .story-art-motes { --mote-x: 78%; --mote-y: 71%; }
+  [data-art-effect="lava"] .story-art-motes { --mote-x: 78%; --mote-y: 79%; }
+  [data-art-effect="viper"] .story-art-motes { --mote-x: 58%; --mote-y: 51%; --mote-color: #b7ee76; }
+  [data-art-effect="holy-light"] .story-art-motes { --mote-x: 37%; --mote-y: 29%; }
+  [data-art-effect="hearth"] .story-art-motes { --mote-x: 16%; --mote-y: 47%; }
   .formation > .story-art > .story-art-panel::after,
   .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
 

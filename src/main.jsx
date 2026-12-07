@@ -64,6 +64,7 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect }) {
     </div>}
     <div className="story-art-panel">
       <img {...image} alt={alt} fetchPriority={eager ? 'high' : undefined} />
+      {effect && <span className="story-art-motes" aria-hidden="true" />}
     </div>
   </div>;
 }

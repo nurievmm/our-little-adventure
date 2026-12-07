@@ -28,6 +28,7 @@ export const encounterCaptions = {
   },
   'ragefire-2-varied': {
     title: 'A new party brings down Bazzalan',
+    description: 'Aloy brings her fire magic into the chasm.',
     captionSide: 'right',
     names: {
       'Aloy Cosem': [16, 20],
@@ -114,9 +115,16 @@ export const sceneEffects = {
   'lailah-viper-set': 'viper',
   'pvp-dargor-springhill': 'storm',
   'classic-schmosby-level30': 'holy-light',
+  'work-chipson-bomfrey-cooking-300': 'hearth',
 };
 
 export const characterBeats = {
+  'Aloy Cosem/level/10': 'The fire mage leaves the campfire behind and takes the canyon road.',
+  'Chipson Bomfrey/level/10': 'In the quiet of the woods, Chipson takes a moment to inspect his blade.',
+  'Chipson Bomfrey/level/20': 'He finds a path through the ruins by leaping across the broken stone.',
+  'Chipson Bomfrey/level/30': 'The rooftops become the rogue’s next route.',
+  'Chipson Bomfrey/level/40': 'High above the hall, he slips along the beams.',
+  'Chipson Bomfrey/Cooking/300': 'Away from the rooftops, Chipson puts a feast on the table.',
   'Dargor Springhill/level/10': 'In Mulgore, a small carved totem marks his first steps as a shaman.',
   'Dargor Springhill/level/20': 'The little totem gives way to one that calls down a storm.',
   'Dargor Springhill/level/30': 'Above the spires of Thousand Needles, a fire totem lights the trail.',
