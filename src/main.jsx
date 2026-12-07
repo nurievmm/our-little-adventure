@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
-import { encounterCaptions, milestoneCaption, openingLines, rightCaptionScenes } from './story-captions.js';
+import { encounterCaptions, milestoneCaption, openingLines, rightCaptionScenes, sceneEffects } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useSceneMotion } from './useSceneMotion.js';
 import './style.css';
@@ -146,12 +146,11 @@ function Scene({ event, roster }) {
   const art = painting ?? (event.hero && heroPainting(event.hero.name, event.hero.level));
   const subject = event.hero?.name ?? event.title;
   const encounter = encounterCaptions[painting?.key];
-  const effect = painting?.key === 'dargor-springhill-level30' ? 'ember'
-    : event.kind === 'boss' && event.id === 6137 ? 'ripple' : undefined;
+  const effect = sceneEffects[painting?.key];
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
   const description = event.kind === 'equipment'
     || (event.kind === 'legacy' && !/^Reached \d+ skill in /i.test(event.description))
-    ? event.description : undefined;
+    ? event.description : encounter?.description;
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
       <StoryArt art={art} />

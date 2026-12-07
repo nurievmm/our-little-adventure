@@ -8,7 +8,7 @@ export const openingLines = {
 // Label positions are percentages of each finished dungeon painting.
 export const encounterCaptions = {
   'ragefire-1': {
-    title: 'The party brings down Bazzalan',
+    title: 'Bazzalan falls in the chasm',
     names: {
       'Graag Gogkhilghak': [29, 11],
       'Classic Schmosby': [30, 33],
@@ -18,7 +18,7 @@ export const encounterCaptions = {
     },
   },
   deadmines: {
-    title: 'The party defeats Edwin VanCleef',
+    title: 'Edwin VanCleef falls aboard his ship',
     names: {
       'Allison Burgerrs': [15, 75],
       'Classic Schmosby': [34, 13],
@@ -27,7 +27,7 @@ export const encounterCaptions = {
     },
   },
   'ragefire-2-varied': {
-    title: 'Bazzalan falls again',
+    title: 'A new party brings down Bazzalan',
     captionSide: 'right',
     names: {
       'Aloy Cosem': [16, 20],
@@ -36,7 +36,7 @@ export const encounterCaptions = {
     },
   },
   'lordaeron-1': {
-    title: 'The party brings down Rath’mael',
+    title: 'Rath’mael falls on the ruined steps',
     captionSide: 'right',
     names: {
       'Classic Schmosby': [22, 12],
@@ -46,7 +46,7 @@ export const encounterCaptions = {
     },
   },
   'wailing-caverns': {
-    title: 'The party defeats Mutanus the Devourer',
+    title: 'Mutanus the Devourer falls in the cavern pool',
     names: {
       'Classic Schmosby': [17, 15],
       'Allison Burgerrs': [33, 72],
@@ -63,7 +63,7 @@ export const encounterCaptions = {
     },
   },
   shadowfang: {
-    title: 'The party brings down Archmage Arugal',
+    title: 'Archmage Arugal falls in his own keep',
     captionSide: 'right',
     names: {
       'Classic Schmosby': [17, 13],
@@ -84,7 +84,7 @@ export const encounterCaptions = {
     },
   },
   'blackfathom-akumai': {
-    title: 'The party defeats Aku’mai',
+    title: 'The party brings down Aku’mai in the flooded ruins',
     names: {
       'Allison Burgerrs': [16, 25],
       'Classic Schmosby': [40, 77],
@@ -93,6 +93,7 @@ export const encounterCaptions = {
   },
   'blackfathom-akumai-dec03': {
     title: 'Aku’mai falls a second time',
+    description: 'Lailah enters the flooded ruins in her new viper form.',
     captionSide: 'right',
     names: {
       'Classic Schmosby': [13, 17],
@@ -102,6 +103,15 @@ export const encounterCaptions = {
       'Lailah Shemesh': [79, 58],
     },
   },
+};
+
+export const sceneEffects = {
+  'ragefire-1': 'lava',
+  'ragefire-2-varied': 'lava',
+  'blackfathom-akumai': 'ripple',
+  'blackfathom-akumai-dec03': 'ripple',
+  'dargor-springhill-level30': 'ember',
+  'lailah-viper-set': 'viper',
 };
 
 // These solo paintings leave more room for their caption on the right.
