@@ -311,7 +311,16 @@
     "revision": "7d63f99458",
     "rows": 1,
     "width": 1200
-  },  "lior-shadowlord": {
+  },
+  "lailah-viper-set": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "97c0636f3b",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Lailah rises in her green viper form beside a campfire in Wailing Caverns while her companions watch."
+  },
+  "lior-shadowlord": {
     "columns": 2,
     "height": 960,
     "rows": 2,

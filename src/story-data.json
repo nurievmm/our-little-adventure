@@ -67,6 +67,7 @@
         "key": "Lailah Shemesh/equipment/embrace-of-the-viper",
         "kind": "equipment",
         "dungeon": "Wailing Caverns",
+        "art": "lailah-viper-set",
         "title": "Lailah Shemesh completes Embrace of the Viper",
         "description": "The Belt of the Fang completes the set, and Lailah takes on her green viper form.",
         "screenshot": {
