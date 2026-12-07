@@ -65,7 +65,7 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect }) {
     <div className="story-art-panel">
       <img {...image} alt={alt} fetchPriority={eager ? 'high' : undefined} />
       {effect && <span className="story-art-motes" aria-hidden="true" />}
-      {['ripple', 'viper', 'lava'].includes(effect) && <span className="story-art-atmosphere" aria-hidden="true" />}
+      {effect && <span className="story-art-atmosphere" aria-hidden="true" />}
     </div>
   </div>;
 }
@@ -73,12 +73,12 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect }) {
 function Creation() {
   return <section className="chapter chapter-creation" aria-labelledby="creation-title">
     <h2 id="creation-title" className="visually-hidden">Company roster</h2>
-    {formations.map(({ art, race, members }, index) => {
+    {formations.map(({ art, effect, race, members }, index) => {
       const portrait = painting(art);
       return <figure key={art} data-reading-stop={'formation/' + art}
         className={'formation formation-' + art} aria-label={race}>
         <div className="scene-backdrop" aria-hidden="true"><StoryArt art={portrait} /></div>
-        <StoryArt art={portrait} eager={index === 0} framed />
+        <StoryArt art={portrait} eager={index === 0} framed effect={effect} />
         <figcaption className="formation-caption">
           <ul className="formation-members" style={{ '--party-size': members.length }}>
             {members.map((name) => <li className="arrival" key={name}>
