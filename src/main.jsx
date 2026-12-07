@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
-import { encounterCaptions, milestoneCaption, openingLines, rightCaptionScenes, sceneEffects } from './story-captions.js';
+import { characterBeats, encounterCaptions, milestoneCaption, openingLines, rightCaptionScenes, sceneEffects } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useSceneMotion } from './useSceneMotion.js';
 import './style.css';
@@ -150,7 +150,7 @@ function Scene({ event, roster }) {
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
   const description = event.kind === 'equipment'
     || (event.kind === 'legacy' && !/^Reached \d+ skill in /i.test(event.description))
-    ? event.description : encounter?.description;
+    ? event.description : encounter?.description ?? characterBeats[event.key];
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
       <StoryArt art={art} />

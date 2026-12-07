@@ -483,6 +483,20 @@ p { margin: 0; }
     opacity: calc(var(--detail-light) * .93);
     transform: translateY(calc(var(--detail-progress) * -22%));
   }
+  .milestone-frame > [data-art-effect="storm"] > .story-art-panel::before {
+    inset: 20% 22% 26% 25%;
+    background: radial-gradient(ellipse at 42% 65%, #a1cbff7a, #588dde30 29%, transparent 64%);
+    mix-blend-mode: screen;
+    opacity: calc(var(--detail-light) * .7);
+    transform: translateX(calc(var(--detail-progress) * -10%));
+  }
+  .milestone-frame > [data-art-effect="holy-light"] > .story-art-panel::before {
+    inset: 10% 47% 54% 17%;
+    background: radial-gradient(ellipse at 70% 62%, #ffe1a078, #ffc26530 33%, transparent 66%);
+    mix-blend-mode: screen;
+    opacity: calc(var(--detail-light) * .84);
+    transform: scale(calc(.82 + var(--detail-progress) * .3));
+  }
   .formation > .story-art > .story-art-panel::after,
   .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
 

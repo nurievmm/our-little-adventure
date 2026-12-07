@@ -112,6 +112,18 @@ export const sceneEffects = {
   'blackfathom-akumai-dec03': 'ripple',
   'dargor-springhill-level30': 'ember',
   'lailah-viper-set': 'viper',
+  'pvp-dargor-springhill': 'storm',
+  'classic-schmosby-level30': 'holy-light',
+};
+
+export const characterBeats = {
+  'Dargor Springhill/level/10': 'In Mulgore, a small carved totem marks his first steps as a shaman.',
+  'Dargor Springhill/level/20': 'The little totem gives way to one that calls down a storm.',
+  'Dargor Springhill/level/30': 'Above the spires of Thousand Needles, a fire totem lights the trail.',
+  'Lailah Shemesh/pvp': 'In bear form, she stands her ground.',
+  'Lailah Shemesh/level/20': 'She takes on cat form and learns to prowl.',
+  'Classic Schmosby/level/10': 'By the campfire, he calls on the Light to heal himself.',
+  'Classic Schmosby/level/30': 'Far from that campfire, he calls on the same Light again.',
 };
 
 // These solo paintings leave more room for their caption on the right.
