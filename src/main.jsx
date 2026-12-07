@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
-import { characterBeats, encounterCaptions, milestoneCaption, openingLines, rightCaptionScenes, sceneEffects } from './story-captions.js';
+import { encounterCaptions, heldMilestones, milestoneCaption, rightCaptionScenes, sceneEffects } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useSceneMotion } from './useSceneMotion.js';
 import './style.css';
@@ -84,7 +84,6 @@ function Creation() {
               <h3>{name}</h3>
             </li>)}
           </ul>
-          <p className="formation-story">{openingLines[art]}</p>
         </figcaption>
       </figure>;
     })}
@@ -149,9 +148,6 @@ function Scene({ event, roster }) {
   const encounter = encounterCaptions[painting?.key];
   const effect = sceneEffects[painting?.key];
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
-  const description = event.kind === 'equipment'
-    || (event.kind === 'legacy' && !/^Reached \d+ skill in /i.test(event.description))
-    ? event.description : encounter?.description ?? characterBeats[event.key];
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
       <StoryArt art={art} />
@@ -164,9 +160,8 @@ function Scene({ event, roster }) {
           {event.dungeon && <p className="eyebrow">{event.dungeon}</p>}
           <h3>{milestoneCaption(event, encounter)}</h3>
         </header>
-        {(description || event.screenshot) && <div className="milestone-details">
-          {description && <p>{description}</p>}
-          {event.screenshot && <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />}
+        {event.screenshot && <div className="milestone-details">
+          <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />
         </div>}
         {event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
       </div>
@@ -181,7 +176,6 @@ function TextMilestone({ event }) {
     {event.dungeon && <p>{event.dungeon}</p>}
     <h3>{event.title}</h3>
     {participants && <p>{participants}</p>}
-    {event.kind === 'legacy' && event.description && <p>{event.description}</p>}
   </article>;
 }
 
@@ -196,7 +190,8 @@ function Timeline({ heroes, snapshot }) {
   return <section className="timeline" aria-labelledby="timeline-title">
     <h2 id="timeline-title" className="visually-hidden">Adventure timeline</h2>
     <ol className="timeline-list">
-      {illustrated.map((event) => <li key={event.key} data-reading-stop={event.key} className={'timeline-entry entry-' + event.kind}>
+      {illustrated.map((event) => <li key={event.key} data-reading-stop={event.key}
+        data-scene-hold={heldMilestones.has(event.key) ? '' : undefined} className={'timeline-entry entry-' + event.kind}>
         <Scene event={event} roster={byName} />
       </li>)}
       {textOnly.map((event) => <li key={event.key} data-reading-stop={event.key} className="text-milestone-entry">

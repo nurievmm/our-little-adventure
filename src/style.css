@@ -178,14 +178,6 @@ p { margin: 0; }
 .formation-skyborne .arrival h3, .formation-tauren .arrival h3 {
   font-size: clamp(1.12rem, 3.9vw, 3.5rem);
 }
-.formation-story {
-  margin: clamp(6px, 1.3vmin, 12px) auto 0;
-  max-inline-size: 46ch;
-  color: #fff5e4;
-  font: 600 clamp(.78rem, 1.7vmin, 1.15rem)/1.3 var(--display);
-  text-align: center;
-  text-wrap: balance;
-}
 .eyebrow {
   color: var(--accent); font-size: .875rem; font-weight: 700;
   letter-spacing: .16em; text-transform: uppercase;
@@ -298,10 +290,8 @@ p { margin: 0; }
 }
 .milestone-details {
   display: grid;
-  gap: 6px;
   margin-block-start: 8px;
 }
-.milestone-details > p { max-width: 46ch; line-height: 1.5; }
 .milestone-copy[data-caption-side="right"] .milestone-details { justify-items: end; }
 .story-party {
   display: flex;
@@ -390,9 +380,20 @@ p { margin: 0; }
   .entry-equipment .milestone-copy { grid-area: 2 / 1; }
   .milestone h3 { font-size: clamp(1.35rem, 5.2cqi, 2.15rem); }
   .milestone-heading .eyebrow, .event-time { font-size: .73rem; }
-  .milestone-details { gap: 4px; margin-block-start: 5px; }
-  .milestone-details > p { font-size: .85rem; }
+  .milestone-details { margin-block-start: 5px; }
   .story-party { column-gap: 10px; }
+}
+
+@media (min-width: 760px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .timeline-entry[data-scene-hold]::after {
+    content: '';
+    display: block;
+    block-size: clamp(150px, 28svh, 280px);
+  }
+  [data-scene-hold] > .milestone {
+    position: sticky;
+    inset-block-start: max(0px, calc((100svh - min(var(--frame-height), 100vw / var(--frame-ratio))) / 2));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -535,17 +536,15 @@ p { margin: 0; }
   .formation > .story-art > .story-art-panel::after,
   .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
 
-  :is(.arrival, .formation-story, .milestone-heading > *, .milestone-details > p, .story-party > li) {
+  :is(.arrival, .milestone-heading > *, .story-party > li) {
     --reveal: clamp(0, calc((var(--caption-progress, 1) - var(--entry-delay, .3)) / var(--reveal-span, .24)), 1);
     opacity: var(--reveal);
     transform: translateY(calc((1 - var(--reveal)) * clamp(3px, 1.05vmin, 10px)));
   }
-  :is(.formation-story, .milestone-heading > h3, .milestone-details > p) {
+  .milestone-heading > h3 {
     clip-path: inset(-.2em -.45em calc((1 - var(--reveal)) * 106% - .2em) -.45em);
   }
   .milestone-heading > h3 { --entry-delay: .37; }
-  .milestone-details > p { --entry-delay: .54; }
-  .formation-story { --entry-delay: .34; }
   .arrival, .story-party > li { --entry-delay: .63; --reveal-span: .17; }
   .arrival:nth-child(2) { --entry-delay: .71; }
   .arrival:nth-child(3) { --entry-delay: .79; }

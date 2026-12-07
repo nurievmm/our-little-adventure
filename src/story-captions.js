@@ -1,10 +1,3 @@
-export const openingLines = {
-  undead: 'Three adventurers set out from the ruins.',
-  skyborne: 'Their journey began high above the clouds.',
-  tauren: 'The trail began in the grasslands of Mulgore.',
-  'orcs-trolls': 'They gathered by the fire before setting out.',
-};
-
 // Label positions are percentages of each finished dungeon painting.
 export const encounterCaptions = {
   'ragefire-1': {
@@ -28,7 +21,6 @@ export const encounterCaptions = {
   },
   'ragefire-2-varied': {
     title: 'A new party brings down Bazzalan',
-    description: 'Aloy brings her fire magic into the chasm.',
     captionSide: 'right',
     names: {
       'Aloy Cosem': [16, 20],
@@ -94,7 +86,6 @@ export const encounterCaptions = {
   },
   'blackfathom-akumai-dec03': {
     title: 'Aku’mai falls a second time',
-    description: 'Lailah enters the flooded ruins in her new viper form.',
     captionSide: 'right',
     names: {
       'Classic Schmosby': [13, 17],
@@ -118,21 +109,12 @@ export const sceneEffects = {
   'work-chipson-bomfrey-cooking-300': 'hearth',
 };
 
-export const characterBeats = {
-  'Aloy Cosem/level/10': 'The fire mage leaves the campfire behind and takes the canyon road.',
-  'Chipson Bomfrey/level/10': 'In the quiet of the woods, Chipson takes a moment to inspect his blade.',
-  'Chipson Bomfrey/level/20': 'He finds a path through the ruins by leaping across the broken stone.',
-  'Chipson Bomfrey/level/30': 'The rooftops become the rogue’s next route.',
-  'Chipson Bomfrey/level/40': 'High above the hall, he slips along the beams.',
-  'Chipson Bomfrey/Cooking/300': 'Away from the rooftops, Chipson puts a feast on the table.',
-  'Dargor Springhill/level/10': 'In Mulgore, a small carved totem marks his first steps as a shaman.',
-  'Dargor Springhill/level/20': 'The little totem gives way to one that calls down a storm.',
-  'Dargor Springhill/level/30': 'Above the spires of Thousand Needles, a fire totem lights the trail.',
-  'Lailah Shemesh/pvp': 'In bear form, she stands her ground.',
-  'Lailah Shemesh/level/20': 'She takes on cat form and learns to prowl.',
-  'Classic Schmosby/level/10': 'By the campfire, he calls on the Light to heal himself.',
-  'Classic Schmosby/level/30': 'Far from that campfire, he calls on the same Light again.',
-};
+// Give the opening dungeon, the transformation, and its later payoff another beat on screen.
+export const heldMilestones = new Set([
+  'boss/15027/2026-11-12T22:38:55.000Z',
+  'Lailah Shemesh/equipment/embrace-of-the-viper',
+  'boss/6137/2026-12-03T21:52:16.000Z',
+]);
 
 // These solo paintings leave more room for their caption on the right.
 export const rightCaptionScenes = new Set([

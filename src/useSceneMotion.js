@@ -2,6 +2,27 @@ import { useEffect } from 'react';
 
 const clampProgress = (value) => Math.min(1, Math.max(0, value));
 
+function captionProgress(scene, bounds, height, pageBottom) {
+  if (scene.hasAttribute('data-scene-hold')) {
+    const painting = scene.firstElementChild;
+    const hold = bounds.height - painting.getBoundingClientRect().height;
+    if (hold > 1) {
+      const start = parseFloat(window.getComputedStyle(painting).top);
+      if (Number.isFinite(start)) {
+        const held = start - bounds.top;
+        // The illustration is visible before the story text begins its reveal.
+        return held < 0
+          ? .3 * clampProgress((height - bounds.top) / (height - start))
+          : .3 + .7 * clampProgress(held / hold);
+      }
+    }
+  }
+  const lead = Math.min(bounds.height * .44, height * .33);
+  // Finish the final scene even if the reader reaches the end of the page.
+  const tail = Math.min(bounds.height * .22, height * .14, Math.max(0, pageBottom - bounds.bottom));
+  return clampProgress((height - bounds.bottom + lead) / (lead + tail));
+}
+
 export function useSceneMotion(journal, ready) {
   useEffect(() => {
     if (!ready || !('IntersectionObserver' in window)) return;
@@ -15,15 +36,17 @@ export function useSceneMotion(journal, ready) {
       frame = 0;
       const height = window.innerHeight;
       const pageBottom = document.documentElement.scrollHeight - window.scrollY;
-      const positions = Array.from(nearby, (scene) => [scene, scene.getBoundingClientRect()]);
-      for (const [scene, bounds] of positions) {
-        const progress = (height - bounds.top) / (height + bounds.height);
-        const lead = Math.min(bounds.height * .44, height * .33);
-        // Finish the final scene even if the reader reaches the end of the page.
-        const tail = Math.min(bounds.height * .22, height * .14, Math.max(0, pageBottom - bounds.bottom));
-        const captionProgress = (height - bounds.bottom + lead) / (lead + tail);
-        scene.style.setProperty('--scene-progress', clampProgress(progress));
-        scene.style.setProperty('--caption-progress', clampProgress(captionProgress));
+      const positions = Array.from(nearby, (scene) => {
+        const bounds = scene.getBoundingClientRect();
+        return {
+          scene,
+          progress: clampProgress((height - bounds.top) / (height + bounds.height)),
+          caption: captionProgress(scene, bounds, height, pageBottom),
+        };
+      });
+      for (const { scene, progress, caption } of positions) {
+        scene.style.setProperty('--scene-progress', progress);
+        scene.style.setProperty('--caption-progress', caption);
       }
     }
 
