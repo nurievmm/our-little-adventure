@@ -65,6 +65,7 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect }) {
     <div className="story-art-panel">
       <img {...image} alt={alt} fetchPriority={eager ? 'high' : undefined} />
       {effect && <span className="story-art-motes" aria-hidden="true" />}
+      {['ripple', 'viper', 'lava'].includes(effect) && <span className="story-art-atmosphere" aria-hidden="true" />}
     </div>
   </div>;
 }

@@ -36,7 +36,7 @@ p { margin: 0; }
   overflow: clip;
 }
 .story-art-panel { position: absolute; inset: 0; }
-.story-art-motes { display: none; }
+.story-art-motes, .story-art-atmosphere { display: none; }
 .story-art img {
   position: absolute;
   width: calc(100% * var(--art-columns));
@@ -533,6 +533,50 @@ p { margin: 0; }
   [data-art-effect="viper"] .story-art-motes { --mote-x: 58%; --mote-y: 51%; --mote-color: #b7ee76; }
   [data-art-effect="holy-light"] .story-art-motes { --mote-x: 37%; --mote-y: 29%; }
   [data-art-effect="hearth"] .story-art-motes { --mote-x: 16%; --mote-y: 47%; }
+  .story-art-atmosphere {
+    /* A second, slower movement carries the scene from its first cue into the title reveal. */
+    --drift: clamp(0, calc((var(--caption-progress, 1) - .18) / .72), 1);
+    --drift-light: min(calc(var(--drift) * 2), calc((1 - var(--drift)) * 2));
+    display: block;
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  [data-art-effect="ripple"] .story-art-atmosphere {
+    inset: 64% 3% 12% 70%;
+    background:
+      radial-gradient(ellipse 29% 1.5% at 63% 21%, #a4d6ce9c, transparent),
+      radial-gradient(ellipse 16% 1.8% at 70% 38%, #edc99587, transparent),
+      radial-gradient(ellipse 32% 1.4% at 33% 55%, #a5d7e79e, transparent),
+      radial-gradient(ellipse 23% 2% at 64% 68%, #bfdfd391, transparent),
+      radial-gradient(ellipse 17% 1.3% at 38% 82%, #f6d79a91, transparent);
+    opacity: calc(var(--drift-light) * .85);
+    transform: translateX(calc((var(--drift) - .5) * 19%)) scaleX(calc(.88 + var(--drift) * .19));
+  }
+  [data-art-effect="viper"] .story-art-atmosphere {
+    inset: 47% 25% 21% 47%;
+    background:
+      radial-gradient(ellipse 11% 22% at 42% 76%, #e1ad8268, transparent),
+      radial-gradient(ellipse 20% 29% at 48% 58%, #b4a0944d, transparent),
+      radial-gradient(ellipse 28% 22% at 59% 39%, #a7aaa340, transparent);
+    opacity: calc(var(--drift-light) * .75);
+    transform: translate(calc(var(--drift) * 12%), calc(var(--drift) * -19%))
+      rotate(calc(var(--drift) * 8deg));
+  }
+  [data-art-effect="lava"] .story-art-atmosphere {
+    inset: 48% 10% 12% 49%;
+    background:
+      radial-gradient(circle at 23% 66%, #f29e73a1 0, transparent 2px),
+      radial-gradient(circle at 38% 72%, #ffcc9ca8 0, transparent 1.9px),
+      radial-gradient(circle at 49% 45%, #e6bb9a8f 0, transparent 2.4px),
+      radial-gradient(circle at 58% 64%, #d2ae939c 0, transparent 1.4px),
+      radial-gradient(circle at 68% 80%, #ffc17dba 0, transparent 2.1px),
+      radial-gradient(circle at 80% 47%, #ebae8580 0, transparent 1.7px),
+      radial-gradient(circle at 92% 70%, #f0c4a081 0, transparent 2px);
+    opacity: calc(var(--drift-light) * .85);
+    transform: translate(calc(var(--drift) * -10%), calc(var(--drift) * -27%));
+  }
   .formation > .story-art > .story-art-panel::after,
   .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
 
