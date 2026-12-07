@@ -41,7 +41,7 @@ function EventTime({ event }) {
 
 const panelRatio = ({ width, height, columns, rows }) => (width / columns) / (height / rows);
 
-function StoryArt({ art, alt = '', eager = false, framed = false }) {
+function StoryArt({ art, alt = '', eager = false, framed = false, effect }) {
   if (!art) return null;
   const { key, file, width, height, panel, columns, rows, revision } = art;
   const src = base + (file ?? 'art/paint-' + key + '.webp');
@@ -53,7 +53,7 @@ function StoryArt({ art, alt = '', eager = false, framed = false }) {
     src: revision ? src + '?v=' + revision : src,
     width, height, loading: eager ? 'eager' : 'lazy', decoding: eager ? 'auto' : 'async',
   };
-  return <div className="story-art" style={{
+  return <div className="story-art" data-art-effect={effect} style={{
     '--art-ratio': ratio, '--art-columns': columns, '--art-rows': rows,
     '--art-x': panel % columns, '--art-y': Math.floor(panel / columns),
     '--art-feather-direction': narrow ? 'to right' : 'to bottom',
@@ -92,10 +92,11 @@ function Creation() {
 
 function Party({ members, positions }) {
   const anchored = members.every((name) => positions?.[name]);
+  const cast = anchored ? [...members].sort((a, b) => positions[a][0] - positions[b][0]) : members;
   return <ul className={anchored ? 'story-party story-party-anchored' : 'story-party'} aria-label="Party members">
-    {members.map((name) => {
+    {cast.map((name, index) => {
       const style = anchored
-        ? { '--name-x': positions[name][0] + '%', '--name-y': positions[name][1] + '%' }
+        ? { '--name-x': positions[name][0] + '%', '--name-y': positions[name][1] + '%', '--name-order': index }
         : undefined;
       return <li key={name} style={style}>{name}</li>;
     })}
@@ -145,6 +146,8 @@ function Scene({ event, roster }) {
   const art = painting ?? (event.hero && heroPainting(event.hero.name, event.hero.level));
   const subject = event.hero?.name ?? event.title;
   const encounter = encounterCaptions[painting?.key];
+  const effect = painting?.key === 'dargor-springhill-level30' ? 'ember'
+    : event.kind === 'boss' && event.id === 6137 ? 'ripple' : undefined;
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
   const description = event.kind === 'equipment'
     || (event.kind === 'legacy' && !/^Reached \d+ skill in /i.test(event.description))
@@ -154,7 +157,7 @@ function Scene({ event, roster }) {
       <StoryArt art={art} />
     </div>
     <div className="milestone-frame">
-      <StoryArt art={art} alt={art?.alt ?? 'Illustration of ' + subject} framed />
+      <StoryArt art={art} alt={art?.alt ?? 'Illustration of ' + subject} framed effect={effect} />
       <EventTime event={event} />
       <div className="milestone-copy" data-caption-side={captionSide}>
         <header className="milestone-heading">

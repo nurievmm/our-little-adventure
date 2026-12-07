@@ -7,18 +7,21 @@ export function useSceneMotion(journal, ready) {
     if (!ready || !('IntersectionObserver' in window)) return;
 
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const scenes = journal.current.querySelectorAll('[data-reading-stop]');
+    const scenes = journal.current.querySelectorAll('.formation, .timeline-entry');
     const nearby = new Set();
     let frame = 0;
 
     function render() {
       frame = 0;
       const height = window.innerHeight;
-      const revealDistance = Math.min(160, Math.max(64, height * .18));
+      const pageBottom = document.documentElement.scrollHeight - window.scrollY;
       const positions = Array.from(nearby, (scene) => [scene, scene.getBoundingClientRect()]);
       for (const [scene, bounds] of positions) {
         const progress = (height - bounds.top) / (height + bounds.height);
-        const captionProgress = (height - bounds.bottom) / revealDistance + .85;
+        const lead = Math.min(bounds.height * .44, height * .33);
+        // Finish the final scene even if the reader reaches the end of the page.
+        const tail = Math.min(bounds.height * .22, height * .14, Math.max(0, pageBottom - bounds.bottom));
+        const captionProgress = (height - bounds.bottom + lead) / (lead + tail);
         scene.style.setProperty('--scene-progress', clampProgress(progress));
         scene.style.setProperty('--caption-progress', clampProgress(captionProgress));
       }

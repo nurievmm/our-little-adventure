@@ -394,9 +394,32 @@ p { margin: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .journal { --scene-trail: clamp(24px, 8svh, 80px); }
   [data-reading-stop] {
     --scene-offset: calc(var(--scene-progress, .5) - .5);
     --scene-light: min(calc(var(--scene-progress, 0) * 2), calc((1 - var(--scene-progress, 0)) * 2));
+  }
+  .scene-backdrop {
+    inset-block-end: calc(-1 * var(--scene-trail));
+    mask-image: linear-gradient(to bottom, transparent, black var(--scene-blend),
+      black calc(100% - var(--scene-trail)), transparent);
+  }
+  .timeline-entry:last-child .scene-backdrop,
+  .timeline-entry:has(+ .text-milestone-entry) .scene-backdrop {
+    inset-block-end: 0;
+  }
+  /* Let the outgoing painting's ambient color show through the shared edge. */
+  :is(.formation, .milestone-frame) > .story-art {
+    mask-image: linear-gradient(to bottom, transparent, black calc(var(--seam-depth) * .48),
+      black calc(100% - var(--seam-depth) * .42), transparent);
+    opacity: calc(.86 + clamp(0, var(--scene-progress, .5) * 4, 1) * .14);
+  }
+  .formation:first-of-type > .story-art {
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--seam-depth) * .42), transparent);
+  }
+  :is(.formation, .milestone-frame) > .story-art::before,
+  :is(.formation, .milestone-frame) > .story-art::after {
+    background: color-mix(in srgb, var(--night) 34%, transparent);
   }
   .formation:nth-of-type(even),
   .timeline-entry:nth-child(even) { --scene-direction: -1; }
@@ -419,22 +442,49 @@ p { margin: 0; }
     pointer-events: none;
     background: radial-gradient(ellipse at center,
       color-mix(in srgb, var(--accent, #f9d69d) 18%, transparent), transparent 67%);
-    opacity: calc(var(--scene-light) * .8);
+    opacity: calc(var(--scene-light) * .57);
     transform: translateX(calc(var(--scene-offset) * 120% * var(--scene-direction, 1)));
+  }
+  .story-art[data-art-effect] {
+    --detail-progress: clamp(0, calc((var(--caption-progress, 1) - .05) / .48), 1);
+    --detail-light: min(calc(var(--detail-progress) * 2), calc((1 - var(--detail-progress)) * 2));
+  }
+  .milestone-frame > [data-art-effect="ripple"] > .story-art-panel::before {
+    inset: 51% 4% 25% 41%;
+    background:
+      radial-gradient(ellipse at center, transparent 46%, #b8eddf62 50%, #6699a315 53%, transparent 57%),
+      radial-gradient(ellipse at center, transparent 64%, #bcf2e440 68%, transparent 72%);
+    opacity: calc(var(--detail-light) * .78);
+    transform: translateY(calc(var(--detail-progress) * 13%)) scale(calc(.78 + var(--detail-progress) * .32), .5);
+  }
+  .milestone-frame > [data-art-effect="ember"] > .story-art-panel::before {
+    inset: 59% 16% 20% 67%;
+    background: radial-gradient(ellipse at center, #ffd09aa6, #ff903a51 32%, transparent 67%);
+    mix-blend-mode: screen;
+    opacity: calc(var(--detail-light) * .86);
+    transform: translateY(calc(var(--detail-progress) * -10%)) scale(calc(.78 + var(--detail-progress) * .24));
   }
   .formation > .story-art > .story-art-panel::after,
   .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
 
   :is(.arrival, .formation-story, .milestone-heading > *, .milestone-details > p, .story-party > li) {
-    --reveal: clamp(0, calc((var(--caption-progress, 1) - var(--entry-delay, 0)) * 1.7), 1);
-    opacity: calc(.58 + var(--reveal) * .42);
-    transform: translateY(calc((1 - var(--reveal)) * clamp(6px, 1.7vmin, 16px)));
+    --reveal: clamp(0, calc((var(--caption-progress, 1) - var(--entry-delay, .3)) / var(--reveal-span, .24)), 1);
+    opacity: var(--reveal);
+    transform: translateY(calc((1 - var(--reveal)) * clamp(3px, 1.05vmin, 10px)));
   }
-  .milestone-heading > h3 { --entry-delay: .12; }
-  .arrival:nth-child(2) { --entry-delay: .22; }
-  .milestone-details > p,
-  .story-party > li,
-  .formation-story,
-  .arrival:nth-child(3) { --entry-delay: .3; }
-  .story-party > li:nth-child(n + 3) { --entry-delay: .39; }
+  :is(.formation-story, .milestone-heading > h3) {
+    clip-path: inset(-.2em -.45em calc((1 - var(--reveal)) * 106% - .2em) -.45em);
+  }
+  .milestone-heading > h3 { --entry-delay: .37; }
+  .milestone-details > p { --entry-delay: .54; }
+  .formation-story { --entry-delay: .34; }
+  .arrival, .story-party > li { --entry-delay: .63; --reveal-span: .17; }
+  .arrival:nth-child(2) { --entry-delay: .71; }
+  .arrival:nth-child(3) { --entry-delay: .79; }
+  @container (min-width: 760px) {
+    .story-party-anchored > li { --entry-delay: calc(.61 + var(--name-order) * .05); }
+  }
+  .milestone-frame:focus-within .milestone-copy {
+    --caption-progress: 1;
+  }
 }
