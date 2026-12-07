@@ -27,12 +27,13 @@ function captionProgress(scene, bounds, height, pageBottom, paintingBounds) {
   return clampProgress((height - bounds.bottom + lead) / (lead + tail));
 }
 
-export function useSceneMotion(journal, ready) {
+export function useSceneMotion(journal, ready, viperProgress) {
   useEffect(() => {
     if (!ready || !('IntersectionObserver' in window)) return;
 
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const scenes = journal.current.querySelectorAll('.formation, .timeline-entry');
+    const viperScene = journal.current.querySelector('.viper-depth')?.closest('.timeline-entry');
     const nearby = new Set();
     let frame = 0;
 
@@ -58,6 +59,7 @@ export function useSceneMotion(journal, ready) {
         scene.style.setProperty('--scene-exit', exit);
         scene.style.setProperty('--scene-progress', progress);
         scene.style.setProperty('--caption-progress', caption);
+        if (scene === viperScene) viperProgress.set(caption);
       }
     }
 
@@ -96,5 +98,5 @@ export function useSceneMotion(journal, ready) {
       stop();
       preference.removeEventListener('change', syncPreference);
     };
-  }, [journal, ready]);
+  }, [journal, ready, viperProgress]);
 }

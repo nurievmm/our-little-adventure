@@ -494,33 +494,24 @@ p { margin: 0; }
     transform: translateY(calc(var(--detail-progress) * -7%));
   }
   .viper-depth {
-    --depth-progress: clamp(0, calc((var(--caption-progress, 1) - .08) / .64), 1);
-    --depth-offset: calc(1 - var(--depth-progress));
     display: block;
     position: absolute;
     inset: 0;
     pointer-events: none;
     opacity: 0;
   }
-  .viper-depth[data-ready] {
-    /* Reveal the layers as they enter and keep them visible once they settle. */
-    opacity: min(1, calc(var(--depth-progress) * 4));
-  }
-  .viper-depth .viper-depth-cavern {
-    transform: translateX(calc(var(--depth-offset) * -.85%)) scale(calc(1 + var(--depth-offset) * .026));
+  .viper-depth[data-ready] { opacity: 1; }
+  .viper-depth-mist {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: screen;
   }
   .viper-depth-ledge, .viper-depth-fire {
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
   }
-  .viper-depth-ledge {
-    mask-image: url('/art/lailah-viper-ledge-mask.svg');
-    transform: translate(calc(var(--depth-offset) * -1.6%), calc(var(--depth-offset) * .6%));
-  }
-  .viper-depth-fire {
-    mask-image: url('/art/lailah-viper-fire-mask.svg');
-    transform: translate(calc(var(--depth-offset) * -2.5%), calc(var(--depth-offset) * 1.4%));
-  }
+  .viper-depth-ledge { mask-image: url('/art/lailah-viper-ledge-mask.svg'); }
+  .viper-depth-fire { mask-image: url('/art/lailah-viper-fire-mask.svg'); }
   .milestone-frame > [data-art-effect="viper"] > .story-art-panel::before {
     inset: 12% 16% 43% 32%;
     background:
@@ -669,12 +660,12 @@ p { margin: 0; }
   .formation > .story-art > .story-art-panel::after,
   .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
 
-  :is(.arrival, .milestone-heading > *, .story-party > li) {
+  :is(.arrival, .milestone-heading:not(.viper-heading) > *, .story-party > li) {
     --reveal: clamp(0, calc((var(--caption-progress, 1) - var(--entry-delay, .3)) / var(--reveal-span, .24)), 1);
     opacity: var(--reveal);
     transform: translateY(calc((1 - var(--reveal)) * clamp(3px, 1.05vmin, 10px)));
   }
-  .milestone-heading > h3 {
+  .milestone-heading:not(.viper-heading) > h3 {
     clip-path: inset(-.2em -.45em calc((1 - var(--reveal)) * 106% - .2em) -.45em);
   }
   .milestone-heading > h3 { --entry-delay: .37; }
@@ -686,5 +677,16 @@ p { margin: 0; }
   }
   .milestone-frame:focus-within .milestone-copy {
     --caption-progress: 1;
+  }
+}
+
+.milestone-frame:focus-within .viper-heading {
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .viper-heading {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
