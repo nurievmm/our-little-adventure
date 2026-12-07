@@ -41,6 +41,17 @@ function EventTime({ event }) {
 
 const panelRatio = ({ width, height, columns, rows }) => (width / columns) / (height / rows);
 
+function ViperDepth({ source }) {
+  const [ready, setReady] = useState(false);
+  const layerImage = { src: source, alt: '', width: 1536, height: 1024, loading: 'lazy', decoding: 'async' };
+  return <div className="viper-depth" aria-hidden="true" data-ready={ready || undefined}>
+    <img {...layerImage} className="viper-depth-cavern" src={base + 'art/paint-lailah-viper-cavern.webp'}
+      onLoad={() => setReady(true)} />
+    <img {...layerImage} className="viper-depth-ledge" />
+    <img {...layerImage} className="viper-depth-fire" />
+  </div>;
+}
+
 function StoryArt({ art, alt = '', eager = false, framed = false, effect }) {
   if (!art) return null;
   const { key, file, width, height, panel, columns, rows, revision } = art;
@@ -64,6 +75,7 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect }) {
     </div>}
     <div className="story-art-panel">
       <img {...image} alt={alt} fetchPriority={eager ? 'high' : undefined} />
+      {effect === 'viper' && <ViperDepth source={image.src} />}
       {effect && <span className="story-art-motes" aria-hidden="true" />}
       {effect && <span className="story-art-atmosphere" aria-hidden="true" />}
     </div>

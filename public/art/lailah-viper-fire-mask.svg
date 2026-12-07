@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024">
+  <filter id="feather"><feGaussianBlur stdDeviation="24"/></filter>
+  <path fill="white" filter="url(#feather)" d="M701 839
+    Q728 785 792 752 Q811 703 838 653 Q896 613 952 670
+    Q985 699 989 741 Q1042 753 1083 810 Q1111 867 1049 891
+    Q877 935 724 893 Q691 872 701 839Z"/>
+</svg>

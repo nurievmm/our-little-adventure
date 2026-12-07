@@ -36,7 +36,7 @@ p { margin: 0; }
   overflow: clip;
 }
 .story-art-panel { position: absolute; inset: 0; }
-.story-art-motes, .story-art-atmosphere { display: none; }
+.story-art-motes, .story-art-atmosphere, .viper-depth { display: none; }
 .story-art img {
   position: absolute;
   width: calc(100% * var(--art-columns));
@@ -492,6 +492,34 @@ p { margin: 0; }
     mix-blend-mode: screen;
     opacity: calc(var(--detail-light) * .85);
     transform: translateY(calc(var(--detail-progress) * -7%));
+  }
+  .viper-depth {
+    --depth-progress: clamp(0, calc((var(--caption-progress, 1) - .08) / .86), 1);
+    --depth-motion: min(calc(var(--depth-progress) * 1.65), calc((1 - var(--depth-progress)) * 2.54));
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .viper-depth[data-ready] {
+    /* Briefly dissolve into the layered painting, then settle back on the original. */
+    opacity: min(1, calc(var(--depth-progress) * 5), calc((1 - var(--depth-progress)) * 6));
+  }
+  .viper-depth .viper-depth-cavern {
+    transform: translateX(calc(var(--depth-motion) * .85%)) scale(calc(1 + var(--depth-motion) * .026));
+  }
+  .viper-depth-ledge, .viper-depth-fire {
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+  }
+  .viper-depth-ledge {
+    mask-image: url('/art/lailah-viper-ledge-mask.svg');
+    transform: translate(calc(var(--depth-motion) * -.85%), calc(var(--depth-motion) * .6%));
+  }
+  .viper-depth-fire {
+    mask-image: url('/art/lailah-viper-fire-mask.svg');
+    transform: translate(calc(var(--depth-motion) * -2%), calc(var(--depth-motion) * 1.4%));
   }
   .milestone-frame > [data-art-effect="viper"] > .story-art-panel::before {
     inset: 12% 16% 43% 32%;
