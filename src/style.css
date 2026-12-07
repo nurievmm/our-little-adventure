@@ -445,6 +445,14 @@ p { margin: 0; }
 
   .formation > .story-art > .story-art-panel,
   .milestone-frame > .story-art > .story-art-panel { isolation: isolate; }
+  /* Settle on the full painting before the party labels appear. */
+  [data-scene-hold] .milestone-frame > .story-art:not(:has(> .story-art-bleed)) > .story-art-panel {
+    --approach: clamp(0, calc((var(--caption-progress, 1) - .04) / .56), 1);
+    transform: translate(-50%, -50%) scale(calc(1 - (1 - var(--approach)) * var(--pullback, .03)));
+  }
+  @media (min-width: 760px) and (min-height: 600px) {
+    [data-scene-hold] { --pullback: .055; }
+  }
   .formation > .story-art > .story-art-panel::before,
   .milestone-frame > .story-art > .story-art-panel::before {
     content: '';
