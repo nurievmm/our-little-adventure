@@ -36,6 +36,7 @@ p { margin: 0; }
   overflow: clip;
 }
 .story-art-panel { position: absolute; inset: 0; }
+.viper-depth-cavern { position: absolute; inset: 0; }
 .story-art-motes, .story-art-atmosphere, .viper-depth { display: none; }
 .story-art img {
   position: absolute;
@@ -390,6 +391,9 @@ p { margin: 0; }
     display: block;
     block-size: clamp(150px, 28svh, 280px);
   }
+  .timeline-entry[data-scene-hold]:has(.viper-depth)::after {
+    block-size: clamp(300px, 61svh, 640px);
+  }
   [data-scene-hold] > .milestone {
     position: sticky;
     inset-block-start: max(0px, calc((100svh - min(var(--frame-height), 100vw / var(--frame-ratio))) / 2));
@@ -493,18 +497,14 @@ p { margin: 0; }
     opacity: calc(var(--detail-light) * .85);
     transform: translateY(calc(var(--detail-progress) * -7%));
   }
-  .viper-depth {
-    display: block;
+  .viper-depth, .viper-depth-layer {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0;
   }
-  .viper-depth[data-ready] { opacity: 1; }
-  .viper-depth-mist {
-    position: absolute;
-    inset: 0;
-    mix-blend-mode: screen;
+  .viper-depth { display: block; }
+  .story-art[data-art-effect="viper"] {
+    --detail-progress: clamp(0, calc((var(--caption-progress, 1) - .37) / .32), 1);
   }
   .viper-depth-ledge, .viper-depth-fire {
     mask-size: 100% 100%;
@@ -635,6 +635,7 @@ p { margin: 0; }
     transform: translateX(calc((var(--drift) - .5) * 19%)) scaleX(calc(.88 + var(--drift) * .19));
   }
   [data-art-effect="viper"] .story-art-atmosphere {
+    --drift: clamp(0, calc((var(--caption-progress, 1) - .67) / .31), 1);
     inset: 47% 25% 21% 47%;
     background:
       radial-gradient(ellipse 11% 22% at 42% 76%, #e1ad8268, transparent),
@@ -680,13 +681,17 @@ p { margin: 0; }
   }
 }
 
+.viper-heading .screenshot-dialog { pointer-events: auto; }
 .milestone-frame:focus-within .viper-heading {
   opacity: 1 !important;
   transform: none !important;
+  pointer-events: auto !important;
 }
 @media (prefers-reduced-motion: reduce) {
+  .viper-depth-cavern { transform: none !important; }
   .viper-heading {
     opacity: 1 !important;
     transform: none !important;
+    pointer-events: auto !important;
   }
 }

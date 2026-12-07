@@ -47,36 +47,45 @@ function easeReveal(progress) {
   return progress * progress * (3 - 2 * progress);
 }
 
-function ViperDepth({ source, progress }) {
-  const [ready, setReady] = useState(false);
-  const ease = { ease: easeReveal };
-  const clearEdge = useTransform(progress, [.06, .62], [-44, 102], ease);
-  const mistEdge = useTransform(progress, [.06, .62], [-2, 144], ease);
-  const maskImage = useMotionTemplate`linear-gradient(112deg, black ${clearEdge}%, transparent ${mistEdge}%)`;
-  const mist = useMotionTemplate`linear-gradient(112deg, transparent ${clearEdge}%, #a1c88c2c calc(${clearEdge}% + 16%), transparent ${mistEdge}%)`;
-  const cavernX = useTransform(progress, [.04, .36], ['-.85%', '0%'], ease);
-  const cavernScale = useTransform(progress, [.04, .36], [1.026, 1], ease);
-  const ledgeX = useTransform(progress, [.14, .52], ['-1.6%', '0%'], ease);
-  const ledgeY = useTransform(progress, [.14, .52], ['.6%', '0%'], ease);
-  const fireX = useTransform(progress, [.26, .64], ['-2.5%', '0%'], ease);
-  const fireY = useTransform(progress, [.26, .64], ['1.4%', '0%'], ease);
-  const layerImage = { src: source, alt: '', width: 1536, height: 1024, loading: 'lazy', decoding: 'async' };
+const viperCavern = 'art/paint-lailah-viper-cavern.webp';
 
-  return <m.div className="viper-depth" aria-hidden="true" data-ready={ready || undefined} style={{ maskImage }}>
-    <m.img {...layerImage} src={base + 'art/paint-lailah-viper-cavern.webp'}
-      className="viper-depth-cavern" style={{ x: cavernX, scale: cavernScale }} onLoad={() => setReady(true)} />
-    <m.img {...layerImage} className="viper-depth-ledge" style={{ x: ledgeX, y: ledgeY }} />
-    <m.img {...layerImage} className="viper-depth-fire" style={{ x: fireX, y: fireY }} />
-    <m.span className="viper-depth-mist" style={{ backgroundImage: mist }} />
+function ViperLayer({ image, progress, range, from, className }) {
+  const ease = { ease: easeReveal };
+  const x = useTransform(progress, range, [from[0], '0%'], ease);
+  const y = useTransform(progress, range, [from[1], '0%'], ease);
+  const clearEdge = useTransform(progress, range, [-42, 102], ease);
+  const mistEdge = useTransform(progress, range, [-2, 142], ease);
+  const maskImage = useMotionTemplate`linear-gradient(112deg, black ${clearEdge}%, transparent ${mistEdge}%)`;
+  return <m.div className="viper-depth-layer" style={{ x, y, maskImage }}>
+    <img {...image} className={className} alt="" />
   </m.div>;
 }
 
-function ViperHeading({ dungeon, title, progress }) {
-  const opacity = useTransform(progress, [.43, .73], [0, 1], { ease: easeReveal });
-  const y = useTransform(progress, [.43, .73], [9, 0], { ease: easeReveal });
-  return <m.header className="milestone-heading viper-heading" style={{ opacity, y }}>
+function ViperDepth({ image, alt, progress }) {
+  const cavernX = useTransform(progress, [.02, .44], ['-.85%', '0%'], { ease: easeReveal });
+  const cavernScale = useTransform(progress, [.02, .44], [1.026, 1], { ease: easeReveal });
+  return <>
+    <m.picture className="viper-depth-cavern" style={{ x: cavernX, scale: cavernScale }}>
+      <source media="(prefers-reduced-motion: no-preference)" srcSet={base + viperCavern} />
+      <img {...image} alt={alt} />
+    </m.picture>
+    <div className="viper-depth" aria-hidden="true">
+      <ViperLayer image={image} progress={progress} range={[.30, .54]} from={['-1.6%', '.6%']}
+        className="viper-depth-ledge" />
+      <ViperLayer image={image} progress={progress} range={[.56, .75]} from={['-2.5%', '1.4%']}
+        className="viper-depth-fire" />
+    </div>
+  </>;
+}
+
+function ViperHeading({ dungeon, title, progress, children }) {
+  const opacity = useTransform(progress, [.78, .95], [0, 1], { ease: easeReveal });
+  const y = useTransform(progress, [.78, .95], [9, 0], { ease: easeReveal });
+  const pointerEvents = useTransform(progress, value => value >= .82 ? 'auto' : 'none');
+  return <m.header className="milestone-heading viper-heading" style={{ opacity, y, pointerEvents }}>
     {dungeon && <p className="eyebrow">{dungeon}</p>}
     <h3>{title}</h3>
+    {children}
   </m.header>;
 }
 
@@ -102,8 +111,9 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect, viperP
       <div className="story-art-panel"><img {...image} alt="" /></div>
     </div>}
     <div className="story-art-panel">
-      <img {...image} alt={alt} fetchPriority={eager ? 'high' : undefined} />
-      {viperProgress && <ViperDepth source={image.src} progress={viperProgress} />}
+      {viperProgress
+        ? <ViperDepth image={image} alt={alt} progress={viperProgress} />
+        : <img {...image} alt={alt} fetchPriority={eager ? 'high' : undefined} />}
       {effect && <span className="story-art-motes" aria-hidden="true" />}
       {effect && <span className="story-art-atmosphere" aria-hidden="true" />}
     </div>
@@ -190,10 +200,13 @@ function Scene({ event, roster, viperProgress }) {
   const effect = sceneEffects[painting?.key];
   const layered = effect === 'viper';
   const title = milestoneCaption(event, encounter);
+  const screenshot = event.screenshot && <div className="milestone-details">
+    <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />
+  </div>;
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
-      <StoryArt art={art} />
+      <StoryArt art={layered ? { ...art, file: viperCavern, revision: undefined } : art} />
     </div>
     <div className="milestone-frame">
       <StoryArt art={art} alt={art?.alt ?? 'Illustration of ' + subject} framed effect={effect}
@@ -201,14 +214,16 @@ function Scene({ event, roster, viperProgress }) {
       <EventTime event={event} />
       <div className="milestone-copy" data-caption-side={captionSide}>
         {layered
-          ? <ViperHeading dungeon={event.dungeon} title={title} progress={viperProgress} />
-          : <header className="milestone-heading">
-              {event.dungeon && <p className="eyebrow">{event.dungeon}</p>}
-              <h3>{title}</h3>
-            </header>}
-        {event.screenshot && <div className="milestone-details">
-          <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />
-        </div>}
+          ? <ViperHeading dungeon={event.dungeon} title={title} progress={viperProgress}>
+              {screenshot}
+            </ViperHeading>
+          : <>
+              <header className="milestone-heading">
+                {event.dungeon && <p className="eyebrow">{event.dungeon}</p>}
+                <h3>{title}</h3>
+              </header>
+              {screenshot}
+            </>}
         {event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
       </div>
     </div>
