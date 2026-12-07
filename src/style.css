@@ -513,13 +513,14 @@ p { margin: 0; }
   .viper-depth-ledge { mask-image: url('/art/lailah-viper-ledge-mask.svg'); }
   .viper-depth-fire { mask-image: url('/art/lailah-viper-fire-mask.svg'); }
   .milestone-frame > [data-art-effect="viper"] > .story-art-panel::before {
-    inset: 12% 16% 43% 32%;
     background:
-      radial-gradient(ellipse at 48% 80%, #b1f26d7d, #4aab5140 29%, transparent 58%),
-      radial-gradient(ellipse at 72% 55%, #8ddb5233, transparent 34%);
+      radial-gradient(ellipse 20% 12% at 62% 51%, #abef7466, #57995038 37%, transparent 100%),
+      radial-gradient(ellipse 15% 23% at 70% 41%, #92da543b, #70b55020 48%, transparent 100%),
+      radial-gradient(ellipse 13% 10% at 48% 50%, #8ec56b35, transparent 100%);
     mix-blend-mode: screen;
-    opacity: calc(var(--detail-light) * .93);
-    transform: translateY(calc(var(--detail-progress) * -22%));
+    opacity: calc(var(--detail-light) * .84);
+    transform-origin: 64% 51%;
+    transform: translateY(calc(var(--detail-progress) * -3%)) scale(calc(.78 + var(--detail-progress) * .33));
   }
   .milestone-frame > [data-art-effect="storm"] > .story-art-panel::before {
     inset: 20% 22% 26% 25%;

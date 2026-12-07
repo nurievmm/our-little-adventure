@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { LazyMotion, domAnimation, useMotionTemplate, useMotionValue, useTransform } from 'motion/react';
+import { LazyMotion, domAnimation, useMotionValue, useTransform } from 'motion/react';
 import * as m from 'motion/react-m';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
@@ -53,10 +53,8 @@ function ViperLayer({ image, progress, range, from, className }) {
   const ease = { ease: easeReveal };
   const x = useTransform(progress, range, [from[0], '0%'], ease);
   const y = useTransform(progress, range, [from[1], '0%'], ease);
-  const clearEdge = useTransform(progress, range, [-42, 102], ease);
-  const mistEdge = useTransform(progress, range, [-2, 142], ease);
-  const maskImage = useMotionTemplate`linear-gradient(112deg, black ${clearEdge}%, transparent ${mistEdge}%)`;
-  return <m.div className="viper-depth-layer" style={{ x, y, maskImage }}>
+  const opacity = useTransform(progress, range, [0, 1], ease);
+  return <m.div className="viper-depth-layer" style={{ x, y, opacity }}>
     <img {...image} className={className} alt="" />
   </m.div>;
 }
