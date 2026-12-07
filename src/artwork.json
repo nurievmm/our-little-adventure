@@ -68,6 +68,13 @@
     "rows": 1,
     "width": 720
   },
+  "dargor-springhill-level30": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "5b38824a3a",
+    "rows": 1,
+    "width": 1536
+  },
   "dargor-springhill": {
     "columns": 2,
     "height": 960,
