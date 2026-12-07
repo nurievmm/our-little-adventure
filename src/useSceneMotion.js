@@ -2,10 +2,14 @@ import { useEffect } from 'react';
 
 const clampProgress = (value) => Math.min(1, Math.max(0, value));
 
-function captionProgress(scene, bounds, height, pageBottom) {
+function edgeStrength(edge, height) {
+  return 1 - clampProgress(Math.abs(edge - height * .58) / (height * .38));
+}
+
+function captionProgress(scene, bounds, height, pageBottom, paintingBounds) {
   if (scene.hasAttribute('data-scene-hold')) {
     const painting = scene.firstElementChild;
-    const hold = bounds.height - painting.getBoundingClientRect().height;
+    const hold = bounds.height - paintingBounds.height;
     if (hold > 1) {
       const start = parseFloat(window.getComputedStyle(painting).top);
       if (Number.isFinite(start)) {
@@ -38,13 +42,20 @@ export function useSceneMotion(journal, ready) {
       const pageBottom = document.documentElement.scrollHeight - window.scrollY;
       const positions = Array.from(nearby, (scene) => {
         const bounds = scene.getBoundingClientRect();
+        const paintingBounds = scene.hasAttribute('data-scene-hold')
+          ? scene.firstElementChild.getBoundingClientRect()
+          : bounds;
         return {
           scene,
+          entrance: edgeStrength(paintingBounds.top, height),
+          exit: edgeStrength(paintingBounds.bottom, height),
           progress: clampProgress((height - bounds.top) / (height + bounds.height)),
-          caption: captionProgress(scene, bounds, height, pageBottom),
+          caption: captionProgress(scene, bounds, height, pageBottom, paintingBounds),
         };
       });
-      for (const { scene, progress, caption } of positions) {
+      for (const { scene, progress, caption, entrance, exit } of positions) {
+        scene.style.setProperty('--scene-entrance', entrance);
+        scene.style.setProperty('--scene-exit', exit);
         scene.style.setProperty('--scene-progress', progress);
         scene.style.setProperty('--caption-progress', caption);
       }

@@ -411,18 +411,27 @@ p { margin: 0; }
   .timeline-entry:has(+ .text-milestone-entry) .scene-backdrop {
     inset-block-end: 0;
   }
-  /* Let the outgoing painting's ambient color show through the shared edge. */
+  /* At each join, reveal more of both paintings' shared ambient layer. */
   :is(.formation, .milestone-frame) > .story-art {
-    mask-image: linear-gradient(to bottom, transparent, black calc(var(--seam-depth) * .48),
-      black calc(100% - var(--seam-depth) * .42), transparent);
+    --entry-feather: calc(var(--seam-depth) * (.48 + var(--scene-entrance, 0) * .82));
+    --exit-feather: calc(var(--seam-depth) * (.42 + var(--scene-exit, 0) * .82));
+    mask-image: linear-gradient(to bottom, transparent, black min(var(--entry-feather), 10%),
+      black calc(100% - min(var(--exit-feather), 10%)), transparent);
     opacity: calc(.86 + clamp(0, var(--scene-progress, .5) * 4, 1) * .14);
   }
   .formation:first-of-type > .story-art {
-    mask-image: linear-gradient(to bottom, black calc(100% - var(--seam-depth) * .42), transparent);
+    mask-image: linear-gradient(to bottom, black calc(100% - min(var(--exit-feather), 10%)), transparent);
+  }
+  :is(.formation, .milestone-frame) > .story-art::before {
+    --edge-strength: var(--scene-entrance, 0);
+  }
+  :is(.formation, .milestone-frame) > .story-art::after {
+    --edge-strength: var(--scene-exit, 0);
   }
   :is(.formation, .milestone-frame) > .story-art::before,
   :is(.formation, .milestone-frame) > .story-art::after {
-    background: color-mix(in srgb, var(--night) 34%, transparent);
+    background: color-mix(in srgb, var(--scene-tint) 48%, transparent);
+    opacity: calc(.82 - var(--edge-strength) * .54);
   }
   .formation:nth-of-type(even),
   .timeline-entry:nth-child(even) { --scene-direction: -1; }
