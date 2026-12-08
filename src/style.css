@@ -457,7 +457,7 @@ p { margin: 0; }
   .milestone-frame > .story-art > .story-art-panel { isolation: isolate; }
   /* Settle on the full painting before the party labels appear. */
   [data-scene-hold] .milestone-frame > .story-art:not(:has(> .story-art-bleed)) > .story-art-panel {
-    --approach: clamp(0, calc((var(--caption-progress, 1) - .04) / .56), 1);
+    --approach: clamp(0, calc((var(--stage-progress, 0) - .04) / .56), 1);
     transform: translate(-50%, -50%) scale(calc(1 - (1 - var(--approach)) * var(--pullback, .03)));
   }
   @media (min-width: 760px) and (min-height: 600px) {
@@ -510,7 +510,7 @@ p { margin: 0; }
   }
   .viper-depth { display: block; }
   .story-art[data-art-effect="viper"] {
-    --detail-progress: clamp(0, calc((var(--caption-progress, 1) - .37) / .32), 1);
+    --detail-progress: clamp(0, calc((var(--stage-progress, 0) - .37) / .32), 1);
   }
   .viper-depth-ledge, .viper-depth-fire {
     mask-size: 100% 100%;
@@ -642,7 +642,7 @@ p { margin: 0; }
     transform: translateX(calc((var(--drift) - .5) * 19%)) scaleX(calc(.88 + var(--drift) * .19));
   }
   [data-art-effect="viper"] .story-art-atmosphere {
-    --drift: clamp(0, calc((var(--caption-progress, 1) - .67) / .31), 1);
+    --drift: clamp(0, calc((var(--stage-progress, 0) - .67) / .31), 1);
     inset: 47% 25% 21% 47%;
     background:
       radial-gradient(ellipse 11% 22% at 42% 76%, #e1ad8268, transparent),
@@ -688,13 +688,18 @@ p { margin: 0; }
     --drift: clamp(0, calc((var(--stage-progress, 0) - .62) / .36), 1);
   }
   .staged-scene :is(.arrival, .story-party > li, .milestone-frame > .event-time) {
-    --reveal: clamp(0, calc((var(--stage-progress, 0) - var(--entry-delay, .86)) / .09), 1);
+    --reveal: clamp(0, calc((var(--stage-progress, 0) - var(--entry-delay, .86)) / var(--reveal-span, .09)), 1);
     opacity: var(--reveal);
     transform: translateY(calc((1 - var(--reveal)) * clamp(3px, 1.05vmin, 10px)));
   }
   .staged-scene .arrival:nth-child(2) { --entry-delay: .88; }
   .staged-scene .arrival:nth-child(3) { --entry-delay: .9; }
   .staged-scene .milestone-frame > .event-time { --entry-delay: .82; }
+  @media (max-width: 760px), (pointer: coarse) and (max-height: 600px) {
+    .staged-scene .arrival { --entry-delay: .82; --reveal-span: .14; }
+    .staged-scene .arrival:nth-child(2) { --entry-delay: .84; }
+    .staged-scene .arrival:nth-child(3) { --entry-delay: .86; }
+  }
   @container (min-width: 760px) {
     .staged-scene .story-party-anchored > li { --entry-delay: calc(.86 + var(--name-order) * .01); }
   }
