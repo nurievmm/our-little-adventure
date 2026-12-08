@@ -391,7 +391,7 @@ p { margin: 0; }
   .story-party { column-gap: 10px; }
 }
 
-@media (min-width: 760px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .timeline-entry[data-scene-hold]::after {
     content: '';
     display: block;
@@ -406,7 +406,7 @@ p { margin: 0; }
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .journal { --scene-trail: clamp(24px, 8svh, 80px); }
   [data-reading-stop] {
     --scene-offset: calc(var(--scene-progress, .5) - .5);
@@ -688,18 +688,13 @@ p { margin: 0; }
     --drift: clamp(0, calc((var(--stage-progress, 0) - .62) / .36), 1);
   }
   .staged-scene :is(.arrival, .story-party > li, .milestone-frame > .event-time) {
-    --reveal: clamp(0, calc((var(--stage-progress, 0) - var(--entry-delay, .86)) / var(--reveal-span, .09)), 1);
+    --reveal: clamp(0, calc((var(--stage-progress, 0) - var(--entry-delay, .86)) / .09), 1);
     opacity: var(--reveal);
     transform: translateY(calc((1 - var(--reveal)) * clamp(3px, 1.05vmin, 10px)));
   }
   .staged-scene .arrival:nth-child(2) { --entry-delay: .88; }
   .staged-scene .arrival:nth-child(3) { --entry-delay: .9; }
   .staged-scene .milestone-frame > .event-time { --entry-delay: .82; }
-  @media (max-width: 760px), (pointer: coarse) and (max-height: 600px) {
-    .staged-scene .arrival { --entry-delay: .82; --reveal-span: .14; }
-    .staged-scene .arrival:nth-child(2) { --entry-delay: .84; }
-    .staged-scene .arrival:nth-child(3) { --entry-delay: .86; }
-  }
   @container (min-width: 760px) {
     .staged-scene .story-party-anchored > li { --entry-delay: calc(.86 + var(--name-order) * .01); }
   }
@@ -711,12 +706,4 @@ p { margin: 0; }
   opacity: 1 !important;
   transform: none !important;
   pointer-events: auto !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .viper-depth-cavern { transform: none !important; }
-  .motion-heading, .story-stage-finish {
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
-  }
 }
