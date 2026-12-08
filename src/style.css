@@ -455,13 +455,25 @@ p { margin: 0; }
 
   .formation > .story-art > .story-art-panel,
   .milestone-frame > .story-art > .story-art-panel { isolation: isolate; }
-  /* Settle on the full painting before the party labels appear. */
-  [data-scene-hold] .milestone-frame > .story-art:not(:has(> .story-art-bleed)) > .story-art-panel {
-    --approach: clamp(0, calc((var(--stage-progress, 0) - .04) / .56), 1);
-    transform: translate(-50%, -50%) scale(calc(1 - (1 - var(--approach)) * var(--pullback, .03)));
+  /* Move the complete, fitted painting against the softer ambient backdrop. */
+  :is(.formation.staged-scene, .staged-scene .milestone-frame) > .story-art {
+    --panel-height: min(100cqh, calc(100cqw / var(--art-ratio)));
+    --painting-lift: calc(var(--scene-offset) * var(--panel-height) * -.07);
+    --edge-distance: max(var(--scene-offset), calc(-1 * var(--scene-offset)));
+    --opening-inset: clamp(0, calc((.64 - var(--stage-progress, 0)) / .60), 1);
+    /* Match the inset to the lift so the painting stays within its frame. */
+    --painting-scale: calc(1 - max(var(--edge-distance) * .17, var(--opening-inset) * .055));
   }
-  @media (min-width: 760px) and (min-height: 600px) {
-    [data-scene-hold] { --pullback: .055; }
+  :is(.formation.staged-scene, .staged-scene .milestone-frame) > .story-art > .story-art-panel {
+    --edge-feather: min(2.5%, 20px);
+    transform: translate(-50%, calc(-50% + var(--painting-lift))) scale(var(--painting-scale));
+    mask-image:
+      linear-gradient(to right, transparent, black var(--edge-feather), black calc(100% - var(--edge-feather)), transparent),
+      linear-gradient(to bottom, transparent, black var(--edge-feather), black calc(100% - var(--edge-feather)), transparent);
+    mask-composite: intersect;
+  }
+  :is(.formation.staged-scene, .staged-scene .milestone-frame) > .story-art > .story-art-bleed {
+    transform: translateY(var(--painting-lift)) scale(var(--painting-scale));
   }
   .formation > .story-art > .story-art-panel::before,
   .milestone-frame > .story-art > .story-art-panel::before {
