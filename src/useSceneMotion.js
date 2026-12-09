@@ -34,7 +34,7 @@ function captionProgress(scene, bounds, height, pageBottom, paintingBounds) {
         // The illustration is visible before the story text begins its reveal.
         return held < 0
           ? .3 * clampProgress((height - bounds.top) / (height - start))
-          : .3 + .7 * clampProgress(held / hold);
+          : .3 + .7 * clampProgress(held / Math.max(1, hold - 16));
       }
     }
   }
@@ -44,11 +44,9 @@ function captionProgress(scene, bounds, height, pageBottom, paintingBounds) {
   return clampProgress((height - bounds.bottom + lead) / (lead + tail));
 }
 
-function stageProgress(bounds, height, pageBottom, caption, paintingBounds, first, viper) {
-  if (viper || bounds.height - paintingBounds.height > 1) return caption;
-  if (first) {
-    return clampProgress(-bounds.top / Math.min(bounds.height * .28, height * .21));
-  }
+function stageProgress(bounds, height, pageBottom, caption, paintingBounds, first) {
+  if (first) return 1;
+  if (bounds.height - paintingBounds.height > 1) return caption;
   const visibleLine = Math.min(height * .85, bounds.height * .76);
   const readingLine = height - bounds.height + Math.min(18, bounds.height * .06);
   const revealDistance = Math.max(visibleLine - readingLine, Math.min(height * .58, bounds.height * .53));
@@ -62,16 +60,16 @@ export function useSceneMotion(journal, ready, registry, animated) {
   useEffect(() => {
     if (!ready || !animated) return;
 
+    const scroller = journal.current.parentElement;
     const scenes = journal.current.querySelectorAll('.formation, .timeline-entry');
-    const viperScene = journal.current.querySelector('.viper-depth')?.closest('.timeline-entry');
     const firstScene = journal.current.querySelector('.formation');
     const nearby = new Set();
     let frame = 0;
 
     function render() {
       frame = 0;
-      const height = window.innerHeight;
-      const pageBottom = document.documentElement.scrollHeight - window.scrollY;
+      const height = scroller.clientHeight;
+      const pageBottom = scroller.scrollHeight - scroller.scrollTop;
       const positions = Array.from(nearby, (scene) => {
         const bounds = scene.getBoundingClientRect();
         const paintingBounds = scene.hasAttribute('data-scene-hold')
@@ -80,7 +78,7 @@ export function useSceneMotion(journal, ready, registry, animated) {
         const caption = captionProgress(scene, bounds, height, pageBottom, paintingBounds);
         return {
           scene,
-          stage: stageProgress(bounds, height, pageBottom, caption, paintingBounds, scene === firstScene, scene === viperScene),
+          stage: stageProgress(bounds, height, pageBottom, caption, paintingBounds, scene === firstScene),
           entrance: edgeStrength(paintingBounds.top, height),
           exit: edgeStrength(paintingBounds.bottom, height),
           progress: clampProgress((height - bounds.top) / (height + bounds.height)),
@@ -107,15 +105,15 @@ export function useSceneMotion(journal, ready, registry, animated) {
         else nearby.delete(entry.target);
       }
       schedule();
-    }, { rootMargin: '120px 0px' });
+    }, { root: scroller, rootMargin: '120px 0px' });
     scenes.forEach((scene) => observer.observe(scene));
-    window.addEventListener('scroll', schedule, { passive: true });
+    scroller.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
 
     return () => {
       observer.disconnect();
       window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
+      scroller.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
   }, [journal, ready, registry, animated]);

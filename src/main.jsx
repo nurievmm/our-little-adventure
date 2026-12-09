@@ -8,6 +8,7 @@ import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
 import { encounterCaptions, heldMilestones, milestoneCaption, rightCaptionScenes, sceneEffects } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
+import { useRecapTransitions } from './useRecapTransitions.js';
 import { useDesktopMotion, useSceneMotion } from './useSceneMotion.js';
 import './style.css';
 
@@ -137,8 +138,8 @@ function StoryHeading({ progress, viper, children }) {
   </m.header>;
 }
 
-function useStageProgress(registry, key, animated) {
-  const progress = useMotionValue(0);
+function useStageProgress(registry, key, animated, initial = 0) {
+  const progress = useMotionValue(initial);
   useEffect(() => {
     if (!animated) return;
     registry.set(key, progress);
@@ -182,7 +183,7 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect, progre
 
 function Formation({ art, effect, race, members, first, registry, animated }) {
   const key = 'formation/' + art;
-  const progress = useStageProgress(registry, key, animated);
+  const progress = useStageProgress(registry, key, animated, first ? 1 : 0);
   const portrait = painting(art);
   const setting = animated ? plateFor(portrait) : undefined;
   return <figure data-reading-stop={key} className={'formation formation-' + art + (animated ? ' staged-scene' : '')} aria-label={race}>
@@ -331,6 +332,7 @@ function App() {
   const registry = useRef(new Map()).current;
   const animated = useDesktopMotion();
   useSceneMotion(journal, ready, registry, animated);
+  useRecapTransitions(journal, ready);
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
@@ -346,11 +348,13 @@ function App() {
     };
   }, []);
   const heroes = snapshot?.heroes ?? roster;
-  return <main className="journal" ref={journal} style={{ '--frame-ratio': sceneRatio }}>
-    <h1 className="visually-hidden">Our Little Adventure</h1>
-    <Creation registry={registry} animated={animated} />
-    <Timeline heroes={heroes} snapshot={snapshot} registry={registry} animated={animated} />
-  </main>;
+  return <div className="recap-scroll" role="region" tabIndex={0} aria-label="Adventure milestones">
+    <main className="journal" data-recap-ready={ready || undefined} ref={journal} style={{ '--frame-ratio': sceneRatio }}>
+      <h1 className="visually-hidden">Our Little Adventure</h1>
+      <Creation registry={registry} animated={animated} />
+      <Timeline heroes={heroes} snapshot={snapshot} registry={registry} animated={animated} />
+    </main>
+  </div>;
 }
 
 createRoot(document.getElementById('root')).render(<LazyMotion features={domAnimation}><App /></LazyMotion>);

@@ -10,8 +10,12 @@
   --ink-shadow: 0 2px 4px #090d14, 0 0 18px #090d14b3;
 }
 * { box-sizing: border-box; }
-html { scrollbar-gutter: stable; }
-html:has(.screenshot-dialog[open]) { overflow: hidden; }
+.recap-scroll {
+  block-size: 100dvh;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.recap-scroll:has(.screenshot-dialog[open]) { overflow: hidden; }
 body { margin: 0; }
 img { display: block; max-width: 100%; }
 p { margin: 0; }
@@ -391,7 +395,30 @@ p { margin: 0; }
   .story-party { column-gap: 10px; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .recap-scroll:has(.journal[data-recap-ready]:not([data-recap-restoring])) { scroll-snap-type: y mandatory; }
+  .journal[data-recap-ready] { padding-block-end: 50svh; }
+  [data-reading-stop] { scroll-snap-align: center; }
+  .formation, .timeline-entry { margin-block-end: clamp(12px, 2.4svh, 24px); }
+
+  [data-recap-arrival="up"] { --recap-arrival: clamp(14px, 3svh, 30px); }
+  [data-recap-arrival="down"] { --recap-arrival: calc(-1 * clamp(14px, 3svh, 30px)); }
+  .formation[data-recap-arrival] > :is(.story-art, .formation-caption),
+  [data-recap-arrival] :is(.milestone-frame, .text-milestone) {
+    animation: recap-arrival 420ms cubic-bezier(.2, .75, .25, 1);
+  }
+  @keyframes recap-arrival {
+    from { translate: 0 var(--recap-arrival); opacity: .8; }
+    to { translate: 0 0; opacity: 1; }
+  }
+}
+
 @media (min-width: 760px) and (hover: hover) and (pointer: fine) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  [data-scene-hold] {
+    --hold-top: max(0px, calc((100svh - min(var(--frame-height), 100vw / var(--frame-ratio))) / 2));
+    scroll-snap-align: end;
+    scroll-margin-block-end: var(--hold-top);
+  }
   .timeline-entry[data-scene-hold]::after {
     content: '';
     display: block;
@@ -402,7 +429,7 @@ p { margin: 0; }
   }
   [data-scene-hold] > .milestone {
     position: sticky;
-    inset-block-start: max(0px, calc((100svh - min(var(--frame-height), 100vw / var(--frame-ratio))) / 2));
+    inset-block-start: var(--hold-top);
   }
 }
 
@@ -429,6 +456,7 @@ p { margin: 0; }
       black calc(100% - min(var(--exit-feather), 10%)), transparent);
     opacity: calc(.86 + clamp(0, var(--scene-progress, .5) * 4, 1) * .14);
   }
+  .formation.staged-scene:first-of-type { --stage-progress: 1; }
   .formation:first-of-type > .story-art {
     mask-image: linear-gradient(to bottom, black calc(100% - min(var(--exit-feather), 10%)), transparent);
   }
