@@ -16,6 +16,7 @@ function activeStop(root, scroller) {
   let distance = Infinity;
   for (const stop of stops) {
     const { top, bottom } = stop.getBoundingClientRect();
+    if (top <= center && center < bottom) return stop;
     const offset = Math.abs((top + bottom) / 2 - center);
     if (offset >= distance) continue;
     closest = stop;
@@ -64,8 +65,9 @@ export function useReadingPosition(ready) {
           }
           const stop = [...root.querySelectorAll(stopSelector)]
             .find((element) => element.dataset.readingStop === saved.stop);
-          if (stop && snapsToScenes(scroller)) {
-            stop.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+          const snapAlignment = stop && window.getComputedStyle(stop).scrollSnapAlign;
+          if (snapAlignment === 'center' && snapsToScenes(scroller)) {
+            stop.scrollIntoView({ block: snapAlignment, inline: 'nearest', behavior: 'instant' });
           } else {
             const bounds = stop?.getBoundingClientRect();
             const top = bounds && Number.isFinite(saved.progress) && saved.progress >= 0 && saved.progress <= 1
@@ -111,7 +113,8 @@ export function useReadingPosition(ready) {
     function onScroll() {
       if (restore.current) return;
       moved = true;
-      if (timer === undefined) timer = window.setTimeout(save, 160);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(save, 160);
     }
 
     function onVisibilityChange() {

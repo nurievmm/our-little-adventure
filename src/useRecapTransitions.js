@@ -4,7 +4,9 @@ export function useRecapTransitions(journal, ready) {
   useEffect(() => {
     if (!ready || !('IntersectionObserver' in window)) return;
 
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = window.matchMedia(
+      '(min-width: 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    );
     const stops = journal.current.querySelectorAll('[data-reading-stop]');
     const outside = new Map();
     const observer = new IntersectionObserver((entries) => {
@@ -25,7 +27,7 @@ export function useRecapTransitions(journal, ready) {
       outside.clear();
       for (const stop of stops) {
         delete stop.dataset.recapArrival;
-        if (!motion.matches) observer.observe(stop);
+        if (motion.matches) observer.observe(stop);
       }
     }
 
