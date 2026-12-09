@@ -15,8 +15,7 @@ function activeStop(root, scroller) {
   let closest;
   let distance = Infinity;
   for (const stop of stops) {
-    const frame = stop.firstElementChild?.matches('.milestone') ? stop.firstElementChild : stop;
-    const { top, bottom } = frame.getBoundingClientRect();
+    const { top, bottom } = stop.getBoundingClientRect();
     const offset = Math.abs((top + bottom) / 2 - center);
     if (offset >= distance) continue;
     closest = stop;
@@ -66,8 +65,7 @@ export function useReadingPosition(ready) {
           const stop = [...root.querySelectorAll(stopSelector)]
             .find((element) => element.dataset.readingStop === saved.stop);
           if (stop && snapsToScenes(scroller)) {
-            const block = window.getComputedStyle(stop).scrollSnapAlign === 'end' ? 'end' : 'center';
-            stop.scrollIntoView({ block, inline: 'nearest', behavior: 'instant' });
+            stop.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
           } else {
             const bounds = stop?.getBoundingClientRect();
             const top = bounds && Number.isFinite(saved.progress) && saved.progress >= 0 && saved.progress <= 1

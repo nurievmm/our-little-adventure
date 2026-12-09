@@ -1,10 +1,10 @@
 import artwork from './artwork.json';
 
 export const formations = [
-  { art: 'undead', effect: 'graveyard-mist', race: 'Undead', members: ['Allison Burgerrs', 'Chipson Bomfrey', 'Classic Schmosby'] },
-  { art: 'skyborne', effect: 'sky-wind', race: 'Windshaper Skyborne', members: ['Lailah Shemesh', 'Lioren Aurelith'] },
-  { art: 'tauren', effect: 'grassland-light', race: 'Tauren', members: ['Dargor Springhill'] },
-  { art: 'orcs-trolls', effect: 'campfire', race: 'Orcs and trolls', members: ['Aloy Cosem', 'Edou Khil', 'Graag Gogkhilghak'] },
+  { art: 'undead', race: 'Undead', members: ['Allison Burgerrs', 'Chipson Bomfrey', 'Classic Schmosby'] },
+  { art: 'skyborne', race: 'Windshaper Skyborne', members: ['Lailah Shemesh', 'Lioren Aurelith'] },
+  { art: 'tauren', race: 'Tauren', members: ['Dargor Springhill'] },
+  { art: 'orcs-trolls', race: 'Orcs and trolls', members: ['Aloy Cosem', 'Edou Khil', 'Graag Gogkhilghak'] },
 ];
 
 const dungeonPaintings = {

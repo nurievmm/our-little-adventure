@@ -1,15 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { LazyMotion, domAnimation, useMotionValue, useTransform } from 'motion/react';
-import * as m from 'motion/react-m';
 import roster from './roster.json';
-import stagePlates from './stage-plates.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
-import { encounterCaptions, heldMilestones, milestoneCaption, rightCaptionScenes, sceneEffects } from './story-captions.js';
+import { encounterCaptions, milestoneCaption, rightCaptionScenes } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useRecapTransitions } from './useRecapTransitions.js';
-import { useDesktopMotion, useSceneMotion } from './useSceneMotion.js';
+import { useSceneMotion } from './useSceneMotion.js';
 import './style.css';
 
 const base = import.meta.env.BASE_URL;
@@ -45,110 +42,7 @@ function EventTime({ event }) {
 
 const panelRatio = ({ width, height, columns, rows }) => (width / columns) / (height / rows);
 
-function easeReveal(progress) {
-  return progress * progress * (3 - 2 * progress);
-}
-
-const viperCavern = 'art/paint-lailah-viper-cavern.webp';
-
-function ViperLayer({ image, progress, range, from, className }) {
-  const ease = { ease: easeReveal };
-  const x = useTransform(progress, range, [from[0], '0%'], ease);
-  const y = useTransform(progress, range, [from[1], '0%'], ease);
-  const opacity = useTransform(progress, range, [0, 1], ease);
-  return <m.div className="viper-depth-layer" style={{ x, y, opacity }}>
-    <img {...image} className={className} alt="" />
-  </m.div>;
-}
-
-function ViperDepth({ image, alt, progress }) {
-  const cavernX = useTransform(progress, [.02, .44], ['-.85%', '0%'], { ease: easeReveal });
-  const cavernScale = useTransform(progress, [.02, .44], [1.026, 1], { ease: easeReveal });
-  return <>
-    <m.div className="viper-depth-cavern" style={{ x: cavernX, scale: cavernScale }}>
-      <img {...image} src={base + viperCavern} alt={alt} />
-    </m.div>
-    <div className="viper-depth" aria-hidden="true">
-      <ViperLayer image={image} progress={progress} range={[.30, .54]} from={['-1.6%', '.6%']}
-        className="viper-depth-ledge" />
-      <ViperLayer image={image} progress={progress} range={[.56, .75]} from={['-2.5%', '1.4%']}
-        className="viper-depth-fire" />
-    </div>
-  </>;
-}
-
-function plateFor(art) {
-  const panel = stagePlates[art?.key]?.[art.panel];
-  if (!panel) return;
-  const [sheet, position, focus] = panel;
-  return { file: `art/stage-settings-${sheet + 1}.webp`, width: 1440, height: 960, columns: 3, rows: 3,
-    panel: position, focus };
-}
-
-function StorySubject({ image, progress, focus, foreground }) {
-  const ease = { ease: easeReveal };
-  const entry = useTransform(progress, foreground ? [.38, .68] : [.22, .58], [0, 1], ease);
-  const x = useTransform(progress, foreground ? [.38, .72] : [.22, .65], [foreground ? '-1.1%' : '-2.2%', '0%'], ease);
-  const y = useTransform(progress, foreground ? [.38, .72] : [.22, .65], [foreground ? '1.2%' : '.7%', '0%'], ease);
-  const [cx, cy, rx, ry] = focus;
-  const maskImage = `radial-gradient(ellipse ${rx}% ${ry}% at ${cx}% ${cy}%, black 47%, #000e 65%, transparent 100%)`;
-  return <m.div className="story-stage-subject" aria-hidden="true" style={{ opacity: entry, x, y, maskImage }}>
-    <img {...image} alt="" />
-  </m.div>;
-}
-
-function StoryStage({ image, alt, setting, progress, eager, atmosphere }) {
-  const ease = { ease: easeReveal };
-  const complete = useTransform(progress, [.60, .80], [0, 1], ease);
-  const settingX = useTransform(progress, [.02, .66], ['-.8%', '0%'], ease);
-  const settingScale = useTransform(progress, [.02, .66], [1.035, 1], ease);
-  const shimmer = useTransform(progress, [.58, .73, .94], [0, .7, 0], ease);
-  const shimmerY = useTransform(progress, [.58, .94], ['4%', '-5%'], ease);
-  const [subject, detail] = setting?.focus ?? [[50, 55, 55, 62]];
-  const [cx, cy] = subject;
-  const settingStyle = setting && {
-    '--art-x': setting.panel % setting.columns, '--art-y': Math.floor(setting.panel / setting.columns),
-    '--art-columns': setting.columns, '--art-rows': setting.rows,
-  };
-  return <>
-    <m.div className="story-stage-setting" aria-hidden="true" style={{ ...settingStyle, x: settingX, scale: settingScale }}>
-      {setting && <img src={base + setting.file} width={setting.width} height={setting.height}
-        alt="" loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'auto' : 'async'}
-        fetchPriority={eager ? 'high' : undefined} />}
-    </m.div>
-    <StorySubject image={image} progress={progress} focus={subject} />
-    {detail && <StorySubject image={image} progress={progress} focus={detail} foreground />}
-    <m.div className="story-stage-finish" style={{ opacity: complete }}>
-      <img {...image} alt={alt} />
-    </m.div>
-    {atmosphere && <m.span className="story-stage-light" aria-hidden="true"
-      style={{ opacity: shimmer, y: shimmerY, '--light-x': cx + '%', '--light-y': cy + '%' }} />}
-  </>;
-}
-
-function StoryHeading({ progress, viper, children }) {
-  const start = viper ? .78 : .82;
-  const end = viper ? .95 : .97;
-  const opacity = useTransform(progress, [start, end], [0, 1], { ease: easeReveal });
-  const y = useTransform(progress, [start, end], [9, 0], { ease: easeReveal });
-  const pointerEvents = useTransform(progress, value => value >= start + .04 ? 'auto' : 'none');
-  return <m.header className={'milestone-heading motion-heading' + (viper ? ' viper-heading' : '')}
-    style={{ opacity, y, pointerEvents }}>
-    {children}
-  </m.header>;
-}
-
-function useStageProgress(registry, key, animated, initial = 0) {
-  const progress = useMotionValue(initial);
-  useEffect(() => {
-    if (!animated) return;
-    registry.set(key, progress);
-    return () => registry.delete(key);
-  }, [registry, key, progress, animated]);
-  return animated ? progress : undefined;
-}
-
-function StoryArt({ art, alt = '', eager = false, framed = false, effect, progress, setting, viper }) {
+function StoryArt({ art, alt = '', eager = false, framed = false }) {
   if (!art) return null;
   const { key, file, width, height, panel, columns, rows, revision } = art;
   const src = base + (file ?? 'art/paint-' + key + '.webp');
@@ -160,7 +54,7 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect, progre
     src: revision ? src + '?v=' + revision : src,
     width, height, loading: eager ? 'eager' : 'lazy', decoding: eager ? 'auto' : 'async',
   };
-  return <div className="story-art" data-art-effect={effect} style={{
+  return <div className="story-art" style={{
     '--art-ratio': ratio, '--art-columns': columns, '--art-rows': rows,
     '--art-x': panel % columns, '--art-y': Math.floor(panel / columns),
     '--art-feather-direction': narrow ? 'to right' : 'to bottom',
@@ -170,25 +64,17 @@ function StoryArt({ art, alt = '', eager = false, framed = false, effect, progre
       <div className="story-art-panel"><img {...image} alt="" /></div>
     </div>}
     <div className="story-art-panel">
-      {viper
-        ? <ViperDepth image={image} alt={alt} progress={progress} />
-        : progress
-          ? <StoryStage image={image} alt={alt} setting={setting} progress={progress} eager={eager} atmosphere={!effect} />
-          : <img {...image} alt={alt} fetchPriority={eager ? 'high' : undefined} />}
-      {effect && <span className="story-art-motes" aria-hidden="true" />}
-      {effect && <span className="story-art-atmosphere" aria-hidden="true" />}
+      <img {...image} alt={alt} fetchPriority={eager ? 'high' : undefined} />
     </div>
   </div>;
 }
 
-function Formation({ art, effect, race, members, first, registry, animated }) {
+function Formation({ art, race, members, first }) {
   const key = 'formation/' + art;
-  const progress = useStageProgress(registry, key, animated, first ? 1 : 0);
   const portrait = painting(art);
-  const setting = animated ? plateFor(portrait) : undefined;
-  return <figure data-reading-stop={key} className={'formation formation-' + art + (animated ? ' staged-scene' : '')} aria-label={race}>
-    <div className="scene-backdrop" aria-hidden="true"><StoryArt art={setting ?? portrait} /></div>
-    <StoryArt art={portrait} eager={first} framed effect={animated ? effect : undefined} progress={progress} setting={setting} />
+  return <figure data-reading-stop={key} className={'formation formation-' + art} aria-label={race}>
+    <div className="scene-backdrop" aria-hidden="true"><StoryArt art={portrait} /></div>
+    <StoryArt art={portrait} eager={first} framed />
     <figcaption className="formation-caption">
       <ul className="formation-members" style={{ '--party-size': members.length }}>
         {members.map((name) => <li className="arrival" key={name}><h3>{name}</h3></li>)}
@@ -197,11 +83,11 @@ function Formation({ art, effect, race, members, first, registry, animated }) {
   </figure>;
 }
 
-function Creation({ registry, animated }) {
+function Creation() {
   return <section className="chapter chapter-creation" aria-labelledby="creation-title">
     <h2 id="creation-title" className="visually-hidden">Company roster</h2>
     {formations.map((formation, index) => <Formation key={formation.art} {...formation}
-      first={index === 0} registry={registry} animated={animated} />)}
+      first={index === 0} />)}
   </section>;
 }
 
@@ -256,36 +142,28 @@ function MilestoneScreenshot({ screenshot, title }) {
   </>;
 }
 
-function Scene({ event, roster, registry, animated }) {
-  const progress = useStageProgress(registry, event.key, animated);
+function Scene({ event, roster }) {
   const painting = eventPainting(event, roster);
   const art = painting ?? (event.hero && heroPainting(event.hero.name, event.hero.level));
   const subject = event.hero?.name ?? event.title;
   const encounter = encounterCaptions[painting?.key];
-  const effect = animated ? sceneEffects[painting?.key] : undefined;
-  const viper = effect === 'viper';
-  const setting = animated ? plateFor(art) : undefined;
   const title = milestoneCaption(event, encounter);
-  const heading = <>
-    {event.dungeon && <p className="eyebrow">{event.dungeon}</p>}
-    <h3>{title}</h3>
-    {event.screenshot && <div className="milestone-details">
-      <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />
-    </div>}
-  </>;
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
-      <StoryArt art={viper ? { ...art, file: viperCavern, revision: undefined } : setting ?? art} />
+      <StoryArt art={art} />
     </div>
     <div className="milestone-frame">
-      <StoryArt art={art} alt={art?.alt ?? 'Illustration of ' + subject} framed effect={effect}
-        progress={progress} setting={setting} viper={viper} />
+      <StoryArt art={art} alt={art?.alt ?? 'Illustration of ' + subject} framed />
       <EventTime event={event} />
       <div className="milestone-copy" data-caption-side={captionSide}>
-        {animated
-          ? <StoryHeading progress={progress} viper={viper}>{heading}</StoryHeading>
-          : <header className="milestone-heading">{heading}</header>}
+        <header className="milestone-heading">
+          {event.dungeon && <p className="eyebrow">{event.dungeon}</p>}
+          <h3>{title}</h3>
+          {event.screenshot && <div className="milestone-details">
+            <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />
+          </div>}
+        </header>
         {event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
       </div>
     </div>
@@ -302,7 +180,7 @@ function TextMilestone({ event }) {
   </article>;
 }
 
-function Timeline({ heroes, snapshot, registry, animated }) {
+function Timeline({ heroes, snapshot }) {
   const byName = new Map(heroes.map((hero) => [hero.name, hero]));
   const milestones = journeyMilestones(heroes, snapshot);
   const illustrated = [];
@@ -314,9 +192,8 @@ function Timeline({ heroes, snapshot, registry, animated }) {
     <h2 id="timeline-title" className="visually-hidden">Adventure timeline</h2>
     <ol className="timeline-list">
       {illustrated.map((event) => <li key={event.key} data-reading-stop={event.key}
-        data-scene-hold={animated && heldMilestones.has(event.key) ? '' : undefined}
-        className={'timeline-entry entry-' + event.kind + (animated ? ' staged-scene' : '')}>
-        <Scene event={event} roster={byName} registry={registry} animated={animated} />
+        className={'timeline-entry entry-' + event.kind}>
+        <Scene event={event} roster={byName} />
       </li>)}
       {textOnly.map((event) => <li key={event.key} data-reading-stop={event.key} className="text-milestone-entry">
         <TextMilestone event={event} />
@@ -329,9 +206,7 @@ function App() {
   const [snapshot, setSnapshot] = useState(undefined);
   const ready = snapshot !== undefined;
   const journal = useReadingPosition(ready);
-  const registry = useRef(new Map()).current;
-  const animated = useDesktopMotion();
-  useSceneMotion(journal, ready, registry, animated);
+  useSceneMotion(journal, ready);
   useRecapTransitions(journal, ready);
   useEffect(() => {
     const controller = new AbortController();
@@ -351,10 +226,10 @@ function App() {
   return <div className="recap-scroll" role="region" tabIndex={0} aria-label="Adventure milestones">
     <main className="journal" data-recap-ready={ready || undefined} ref={journal} style={{ '--frame-ratio': sceneRatio }}>
       <h1 className="visually-hidden">Our Little Adventure</h1>
-      <Creation registry={registry} animated={animated} />
-      <Timeline heroes={heroes} snapshot={snapshot} registry={registry} animated={animated} />
+      <Creation />
+      <Timeline heroes={heroes} snapshot={snapshot} />
     </main>
   </div>;
 }
 
-createRoot(document.getElementById('root')).render(<LazyMotion features={domAnimation}><App /></LazyMotion>);
+createRoot(document.getElementById('root')).render(<App />);

@@ -40,14 +40,6 @@ p { margin: 0; }
   overflow: clip;
 }
 .story-art-panel { position: absolute; inset: 0; }
-.viper-depth-cavern { position: absolute; inset: 0; }
-.story-stage-setting, .story-stage-subject, .story-stage-finish, .story-stage-light {
-  position: absolute;
-  inset: 0;
-}
-.story-stage-setting, .story-stage-subject, .story-stage-light { display: none; }
-.story-art .story-stage-setting img { object-fit: fill; }
-.story-art-motes, .story-art-atmosphere, .viper-depth { display: none; }
 .story-art img {
   position: absolute;
   width: calc(100% * var(--art-columns));
@@ -413,31 +405,10 @@ p { margin: 0; }
   }
 }
 
-@media (min-width: 760px) and (hover: hover) and (pointer: fine) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  [data-scene-hold] {
-    --hold-top: max(0px, calc((100svh - min(var(--frame-height), 100vw / var(--frame-ratio))) / 2));
-    scroll-snap-align: end;
-    scroll-margin-block-end: var(--hold-top);
-  }
-  .timeline-entry[data-scene-hold]::after {
-    content: '';
-    display: block;
-    block-size: clamp(150px, 28svh, 280px);
-  }
-  .timeline-entry[data-scene-hold]:has(.viper-depth)::after {
-    block-size: clamp(300px, 61svh, 640px);
-  }
-  [data-scene-hold] > .milestone {
-    position: sticky;
-    inset-block-start: var(--hold-top);
-  }
-}
-
 @media (min-width: 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .journal { --scene-trail: clamp(24px, 8svh, 80px); }
   [data-reading-stop] {
     --scene-offset: calc(var(--scene-progress, .5) - .5);
-    --scene-light: min(calc(var(--scene-progress, 0) * 2), calc((1 - var(--scene-progress, 0)) * 2));
   }
   .scene-backdrop {
     inset-block-end: calc(-1 * var(--scene-trail));
@@ -454,9 +425,7 @@ p { margin: 0; }
     --exit-feather: calc(var(--seam-depth) * (.42 + var(--scene-exit, 0) * .82));
     mask-image: linear-gradient(to bottom, transparent, black min(var(--entry-feather), 10%),
       black calc(100% - min(var(--exit-feather), 10%)), transparent);
-    opacity: calc(.86 + clamp(0, var(--scene-progress, .5) * 4, 1) * .14);
   }
-  .formation.staged-scene:first-of-type { --stage-progress: 1; }
   .formation:first-of-type > .story-art {
     mask-image: linear-gradient(to bottom, black calc(100% - min(var(--exit-feather), 10%)), transparent);
   }
@@ -484,15 +453,14 @@ p { margin: 0; }
   .formation > .story-art > .story-art-panel,
   .milestone-frame > .story-art > .story-art-panel { isolation: isolate; }
   /* Move the complete, fitted painting against the softer ambient backdrop. */
-  :is(.formation.staged-scene, .staged-scene .milestone-frame) > .story-art {
+  :is(.formation, .milestone-frame) > .story-art {
     --panel-height: min(100cqh, calc(100cqw / var(--art-ratio)));
     --painting-lift: calc(var(--scene-offset) * var(--panel-height) * -.07);
     --edge-distance: max(var(--scene-offset), calc(-1 * var(--scene-offset)));
-    --opening-inset: clamp(0, calc((.64 - var(--stage-progress, 0)) / .60), 1);
     /* Match the inset to the lift so the painting stays within its frame. */
-    --painting-scale: calc(1 - max(var(--edge-distance) * .17, var(--opening-inset) * .055));
+    --painting-scale: calc(1 - var(--edge-distance) * .17);
   }
-  :is(.formation.staged-scene, .staged-scene .milestone-frame) > .story-art > .story-art-panel {
+  :is(.formation, .milestone-frame) > .story-art > .story-art-panel {
     --edge-feather: min(2.5%, 20px);
     transform: translate(-50%, calc(-50% + var(--painting-lift))) scale(var(--painting-scale));
     mask-image:
@@ -500,250 +468,7 @@ p { margin: 0; }
       linear-gradient(to bottom, transparent, black var(--edge-feather), black calc(100% - var(--edge-feather)), transparent);
     mask-composite: intersect;
   }
-  :is(.formation.staged-scene, .staged-scene .milestone-frame) > .story-art > .story-art-bleed {
+  :is(.formation, .milestone-frame) > .story-art > .story-art-bleed {
     transform: translateY(var(--painting-lift)) scale(var(--painting-scale));
   }
-  .formation > .story-art > .story-art-panel::before,
-  .milestone-frame > .story-art > .story-art-panel::before {
-    content: '';
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center,
-      color-mix(in srgb, var(--accent, #f9d69d) 18%, transparent), transparent 67%);
-    opacity: calc(var(--scene-light) * .57);
-    transform: translateX(calc(var(--scene-offset) * 120% * var(--scene-direction, 1)));
-  }
-  .story-art[data-art-effect] {
-    --detail-progress: clamp(0, calc((var(--caption-progress, 1) - .05) / .48), 1);
-    --detail-light: min(calc(var(--detail-progress) * 2), calc((1 - var(--detail-progress)) * 2));
-  }
-  .milestone-frame > [data-art-effect="ripple"] > .story-art-panel::before {
-    inset: 51% 4% 25% 41%;
-    background:
-      radial-gradient(ellipse at center, transparent 46%, #b8eddf62 50%, #6699a315 53%, transparent 57%),
-      radial-gradient(ellipse at center, transparent 64%, #bcf2e440 68%, transparent 72%);
-    opacity: calc(var(--detail-light) * .78);
-    transform: translateY(calc(var(--detail-progress) * 13%)) scale(calc(.78 + var(--detail-progress) * .32), .5);
-  }
-  .milestone-frame > [data-art-effect="ember"] > .story-art-panel::before {
-    inset: 59% 16% 20% 67%;
-    background: radial-gradient(ellipse at center, #ffd09aa6, #ff903a51 32%, transparent 67%);
-    mix-blend-mode: screen;
-    opacity: calc(var(--detail-light) * .86);
-    transform: translateY(calc(var(--detail-progress) * -10%)) scale(calc(.78 + var(--detail-progress) * .24));
-  }
-  .milestone-frame > [data-art-effect="lava"] > .story-art-panel::before {
-    inset: 44% 0 2% 25%;
-    background:
-      radial-gradient(ellipse at 86% 89%, #ff8c476e, transparent 34%),
-      radial-gradient(ellipse at 55% 67%, #e755243e, transparent 41%);
-    mix-blend-mode: screen;
-    opacity: calc(var(--detail-light) * .85);
-    transform: translateY(calc(var(--detail-progress) * -7%));
-  }
-  .viper-depth, .viper-depth-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .viper-depth { display: block; }
-  .story-art[data-art-effect="viper"] {
-    --detail-progress: clamp(0, calc((var(--stage-progress, 0) - .37) / .32), 1);
-  }
-  .viper-depth-ledge, .viper-depth-fire {
-    mask-size: 100% 100%;
-    mask-repeat: no-repeat;
-  }
-  .viper-depth-ledge { mask-image: url('/art/lailah-viper-ledge-mask.svg'); }
-  .viper-depth-fire { mask-image: url('/art/lailah-viper-fire-mask.svg'); }
-  .milestone-frame > [data-art-effect="viper"] > .story-art-panel::before {
-    background:
-      radial-gradient(ellipse 20% 12% at 62% 51%, #abef7466, #57995038 37%, transparent 100%),
-      radial-gradient(ellipse 15% 23% at 70% 41%, #92da543b, #70b55020 48%, transparent 100%),
-      radial-gradient(ellipse 13% 10% at 48% 50%, #8ec56b35, transparent 100%);
-    mix-blend-mode: screen;
-    opacity: calc(var(--detail-light) * .84);
-    transform-origin: 64% 51%;
-    transform: translateY(calc(var(--detail-progress) * -3%)) scale(calc(.78 + var(--detail-progress) * .33));
-  }
-  .milestone-frame > [data-art-effect="storm"] > .story-art-panel::before {
-    inset: 20% 22% 26% 25%;
-    background: radial-gradient(ellipse at 42% 65%, #a1cbff7a, #588dde30 29%, transparent 64%);
-    mix-blend-mode: screen;
-    opacity: calc(var(--detail-light) * .7);
-    transform: translateX(calc(var(--detail-progress) * -10%));
-  }
-  .milestone-frame > [data-art-effect="holy-light"] > .story-art-panel::before {
-    inset: 10% 47% 54% 17%;
-    background: radial-gradient(ellipse at 70% 62%, #ffe1a078, #ffc26530 33%, transparent 66%);
-    mix-blend-mode: screen;
-    opacity: calc(var(--detail-light) * .84);
-    transform: scale(calc(.82 + var(--detail-progress) * .3));
-  }
-  .milestone-frame > [data-art-effect="hearth"] > .story-art-panel::before {
-    inset: 29% 56% 30% 0;
-    background: radial-gradient(ellipse at 39% 66%, #ffd09a79, #d86c2633 34%, transparent 68%);
-    mix-blend-mode: screen;
-    opacity: calc(var(--detail-light) * .72);
-    transform: translateY(calc(var(--detail-progress) * -10%));
-  }
-  :is([data-art-effect="ember"], [data-art-effect="lava"], [data-art-effect="viper"],
-      [data-art-effect="holy-light"], [data-art-effect="hearth"], [data-art-effect="campfire"]) .story-art-motes {
-    --mote-color: #ffce7e;
-    display: block;
-    position: absolute;
-    z-index: 1;
-    inset-inline-start: var(--mote-x);
-    inset-block-start: var(--mote-y);
-    inline-size: 15%;
-    block-size: 26%;
-    pointer-events: none;
-    background:
-      radial-gradient(circle at 30% 73%, var(--mote-color) 0, transparent 2px),
-      radial-gradient(circle at 67% 38%, var(--mote-color) 0, transparent 1.5px),
-      radial-gradient(circle at 52% 64%, var(--mote-color) 0, transparent 2.4px),
-      radial-gradient(circle at 41% 52%, var(--mote-color) 0, transparent 1.3px),
-      radial-gradient(circle at 73% 80%, var(--mote-color) 0, transparent 1.7px);
-    mix-blend-mode: screen;
-    opacity: calc(var(--detail-light) * .94);
-    transform: translate(calc(-50% + var(--detail-progress) * 13%),
-      calc(-50% - var(--detail-progress) * 34%)) scale(calc(.85 + var(--detail-progress) * .25));
-  }
-  [data-art-effect="ember"] .story-art-motes { --mote-x: 78%; --mote-y: 71%; }
-  [data-art-effect="lava"] .story-art-motes { --mote-x: 78%; --mote-y: 79%; }
-  [data-art-effect="viper"] .story-art-motes { --mote-x: 58%; --mote-y: 51%; --mote-color: #b7ee76; }
-  [data-art-effect="holy-light"] .story-art-motes { --mote-x: 37%; --mote-y: 29%; }
-  [data-art-effect="hearth"] .story-art-motes { --mote-x: 16%; --mote-y: 47%; }
-  [data-art-effect="campfire"] .story-art-motes { --mote-x: 42%; --mote-y: 78%; }
-  .story-art-atmosphere {
-    /* A second, slower movement carries the scene from its first cue into the title reveal. */
-    --drift: clamp(0, calc((var(--caption-progress, 1) - .18) / .72), 1);
-    --drift-light: min(calc(var(--drift) * 2), calc((1 - var(--drift)) * 2));
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-    mix-blend-mode: screen;
-  }
-  :is([data-art-effect="ripple"], [data-art-effect="viper"], [data-art-effect="lava"],
-      [data-art-effect="graveyard-mist"], [data-art-effect="sky-wind"],
-      [data-art-effect="grassland-light"], [data-art-effect="campfire"]) .story-art-atmosphere {
-    display: block;
-  }
-  .formation .story-art-atmosphere {
-    --drift: clamp(0, calc((var(--scene-progress, 1) - .2) / .72), 1);
-  }
-  [data-art-effect="graveyard-mist"] .story-art-atmosphere {
-    --drift: clamp(0, calc((var(--scene-progress, 1) - .43) / .55), 1);
-    inset: 45% 21% 15% 2%;
-    background:
-      radial-gradient(ellipse 52% 12% at 33% 72%, #a5bba780, transparent),
-      radial-gradient(ellipse 43% 17% at 56% 61%, #77978d56, transparent),
-      radial-gradient(ellipse 37% 14% at 72% 45%, #99b7aa52, transparent);
-    opacity: calc(var(--drift-light) * .74);
-    transform: translateX(calc((var(--drift) - .5) * 28%));
-  }
-  [data-art-effect="sky-wind"] .story-art-atmosphere {
-    inset: 4% 1% 27% 38%;
-    background:
-      radial-gradient(ellipse 31% 9% at 54% 17%, #eef6f683, transparent),
-      radial-gradient(ellipse 33% 4% at 70% 41%, #e1fbff89, transparent),
-      radial-gradient(ellipse 30% 4% at 79% 57%, #caedfb72, transparent);
-    opacity: calc(var(--drift-light) * .66);
-    transform: translate(calc((var(--drift) - .5) * 25%), calc(var(--drift) * -8%)) rotate(-11deg);
-  }
-  [data-art-effect="grassland-light"] .story-art-atmosphere {
-    inset: 34% 11% 22% 7%;
-    background:
-      radial-gradient(ellipse 18% 22% at 40% 62%, #9fdb9a74, transparent),
-      radial-gradient(ellipse 34% 21% at 73% 80%, #f8cf7769, transparent),
-      radial-gradient(ellipse 24% 17% at 18% 84%, #ffd0914d, transparent);
-    opacity: calc(var(--drift-light) * .8);
-    transform: translate(calc((var(--drift) - .5) * 14%), calc(var(--drift) * -8%));
-  }
-  [data-art-effect="campfire"] .story-art-atmosphere {
-    inset: 48% 39% 20% 27%;
-    background:
-      radial-gradient(ellipse 32% 28% at 45% 92%, #ffad5c88, transparent),
-      radial-gradient(ellipse 20% 27% at 47% 65%, #e2905a68, transparent);
-    opacity: calc(var(--drift-light) * .82);
-    transform: translate(calc(var(--drift) * 7%), calc(var(--drift) * -11%));
-  }
-  [data-art-effect="ripple"] .story-art-atmosphere {
-    inset: 64% 3% 12% 70%;
-    background:
-      radial-gradient(ellipse 29% 1.5% at 63% 21%, #a4d6ce9c, transparent),
-      radial-gradient(ellipse 16% 1.8% at 70% 38%, #edc99587, transparent),
-      radial-gradient(ellipse 32% 1.4% at 33% 55%, #a5d7e79e, transparent),
-      radial-gradient(ellipse 23% 2% at 64% 68%, #bfdfd391, transparent),
-      radial-gradient(ellipse 17% 1.3% at 38% 82%, #f6d79a91, transparent);
-    opacity: calc(var(--drift-light) * .85);
-    transform: translateX(calc((var(--drift) - .5) * 19%)) scaleX(calc(.88 + var(--drift) * .19));
-  }
-  [data-art-effect="viper"] .story-art-atmosphere {
-    --drift: clamp(0, calc((var(--stage-progress, 0) - .67) / .31), 1);
-    inset: 47% 25% 21% 47%;
-    background:
-      radial-gradient(ellipse 11% 22% at 42% 76%, #e1ad8268, transparent),
-      radial-gradient(ellipse 20% 29% at 48% 58%, #b4a0944d, transparent),
-      radial-gradient(ellipse 28% 22% at 59% 39%, #a7aaa340, transparent);
-    opacity: calc(var(--drift-light) * .75);
-    transform: translate(calc(var(--drift) * 12%), calc(var(--drift) * -19%))
-      rotate(calc(var(--drift) * 8deg));
-  }
-  [data-art-effect="lava"] .story-art-atmosphere {
-    inset: 48% 10% 12% 49%;
-    background:
-      radial-gradient(circle at 23% 66%, #f29e73a1 0, transparent 2px),
-      radial-gradient(circle at 38% 72%, #ffcc9ca8 0, transparent 1.9px),
-      radial-gradient(circle at 49% 45%, #e6bb9a8f 0, transparent 2.4px),
-      radial-gradient(circle at 58% 64%, #d2ae939c 0, transparent 1.4px),
-      radial-gradient(circle at 68% 80%, #ffc17dba 0, transparent 2.1px),
-      radial-gradient(circle at 80% 47%, #ebae8580 0, transparent 1.7px),
-      radial-gradient(circle at 92% 70%, #f0c4a081 0, transparent 2px);
-    opacity: calc(var(--drift-light) * .85);
-    transform: translate(calc(var(--drift) * -10%), calc(var(--drift) * -27%));
-  }
-  .formation > .story-art > .story-art-panel::after,
-  .milestone-frame > .story-art > .story-art-panel::after { z-index: 2; }
-
-  .story-stage-setting, .story-stage-subject, .story-stage-light { display: block; pointer-events: none; }
-  .story-stage-setting { background: var(--scene-tint) var(--scene-art, url('/art/valley.jpg')) center / cover; }
-  .story-stage-light {
-    mix-blend-mode: screen;
-    background:
-      radial-gradient(ellipse 29% 21% at var(--light-x) var(--light-y),
-        color-mix(in srgb, var(--accent, #f8d69c) 31%, transparent), transparent),
-      radial-gradient(ellipse 35% 12% at 61% 74%,
-        color-mix(in srgb, var(--accent, #f8d69c) 14%, transparent), transparent);
-    z-index: 1;
-  }
-  .staged-scene .story-art-bleed { opacity: var(--stage-progress, 0); }
-  .staged-scene .story-art:not([data-art-effect="viper"]) {
-    --detail-progress: clamp(0, calc((var(--stage-progress, 0) - .61) / .31), 1);
-    --scene-light: min(calc(var(--detail-progress) * 2), calc((1 - var(--detail-progress)) * 2));
-  }
-  .staged-scene .story-art:not([data-art-effect="viper"]) .story-art-atmosphere {
-    --drift: clamp(0, calc((var(--stage-progress, 0) - .62) / .36), 1);
-  }
-  .staged-scene :is(.arrival, .story-party > li, .milestone-frame > .event-time) {
-    --reveal: clamp(0, calc((var(--stage-progress, 0) - var(--entry-delay, .86)) / .09), 1);
-    opacity: var(--reveal);
-    transform: translateY(calc((1 - var(--reveal)) * clamp(3px, 1.05vmin, 10px)));
-  }
-  .staged-scene .arrival:nth-child(2) { --entry-delay: .88; }
-  .staged-scene .arrival:nth-child(3) { --entry-delay: .9; }
-  .staged-scene .milestone-frame > .event-time { --entry-delay: .82; }
-  @container (min-width: 760px) {
-    .staged-scene .story-party-anchored > li { --entry-delay: calc(.86 + var(--name-order) * .01); }
-  }
-  .milestone-frame:focus-within .milestone-copy { --stage-progress: 1; }
-}
-
-.motion-heading .screenshot-dialog { pointer-events: auto; }
-.milestone-frame:focus-within .motion-heading {
-  opacity: 1 !important;
-  transform: none !important;
-  pointer-events: auto !important;
 }

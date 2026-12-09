@@ -97,26 +97,6 @@ export const encounterCaptions = {
   },
 };
 
-export const sceneEffects = {
-  'ragefire-1': 'lava',
-  'ragefire-2-varied': 'lava',
-  'blackfathom-akumai': 'ripple',
-  'blackfathom-akumai-dec03': 'ripple',
-  'dargor-springhill-level30': 'ember',
-  'lailah-viper-set': 'viper',
-  'pvp-dargor-springhill': 'storm',
-  'classic-schmosby-level30': 'holy-light',
-  'work-chipson-bomfrey-cooking-300': 'hearth',
-};
-
-// Give the opening dungeon, the transformation, and its later payoff another beat on screen.
-export const heldMilestones = new Set([
-  'boss/15027/2026-11-12T22:38:55.000Z',
-  'Lailah Shemesh/equipment/embrace-of-the-viper',
-  'boss/6137/2026-12-03T21:52:16.000Z',
-]);
-
-// These solo paintings leave more room for their caption on the right.
 export const rightCaptionScenes = new Set([
   'Aloy Cosem/level/10',
   'Chipson Bomfrey/level/10',

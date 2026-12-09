@@ -10,7 +10,6 @@
     "sync": "node scripts/sync.mjs"
   },
   "dependencies": {
-    "motion": "15.0.1",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
