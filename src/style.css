@@ -25,6 +25,10 @@
   gap: 8px;
 }
 .journey-jumps button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   min-block-size: 44px;
   padding-inline: 12px;
   border: 1px solid #f9d69d80;
@@ -34,6 +38,7 @@
   font: 600 .875rem/1 system-ui, sans-serif;
   cursor: pointer;
 }
+.journey-jumps svg { inline-size: 16px; block-size: 16px; }
 .journey-jumps button:focus-visible {
   outline: 2px solid #f9d69d;
   outline-offset: 3px;
@@ -498,6 +503,12 @@ p { margin: 0; }
 }
 
 @media (width < 760px), (hover: none), (pointer: coarse) {
+  .journey-jumps button {
+    inline-size: 44px;
+    padding-inline: 0;
+  }
+  .journey-jumps button span { display: none; }
+  .journey-jumps svg { inline-size: 20px; block-size: 20px; }
   .recap-scroll {
     scrollbar-gutter: auto;
     overscroll-behavior-y: none;

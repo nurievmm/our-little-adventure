@@ -188,6 +188,43 @@
         "Lailah Shemesh",
         "Saar Oathwell"
       ]
+    },
+    {
+      "id": 6137,
+      "dungeon": "Blackfathom Deeps",
+      "boss": "Aku'mai",
+      "at": "2026-12-03T21:52:16.000Z",
+      "screenshot": {
+        "file": "screenshots/after-akumai-dec03.webp",
+        "alt": "Classic Schmosby, Hehehehe Hahahaha, Lailah Shemesh, Lioren Aurelith, and Saar Oathwell gather beside the defeated Aku’mai in Blackfathom Deeps.",
+        "width": 2560,
+        "height": 1655
+      },
+      "members": [
+        "Classic Schmosby",
+        "Hehehehe Hahahaha",
+        "Lailah Shemesh",
+        "Lioren Aurelith",
+        "Saar Oathwell"
+      ]
+    },
+    {
+      "id": 15028,
+      "dungeon": "Wailing Caverns",
+      "boss": "Mutanus the Devourer",
+      "at": "2026-12-09T21:42:54.000Z",
+      "screenshot": {
+        "file": "screenshots/after-mutanus-dec09.webp",
+        "alt": "Edou Khil, Graag Gogkhilghak, Hehehehe Hahahaha, and Saar Oathwell gather in Wailing Caverns after defeating Mutanus the Devourer.",
+        "width": 2560,
+        "height": 1655
+      },
+      "members": [
+        "Edou Khil",
+        "Graag Gogkhilghak",
+        "Hehehehe Hahahaha",
+        "Saar Oathwell"
+      ]
     }
   ],
   "accounts": [
