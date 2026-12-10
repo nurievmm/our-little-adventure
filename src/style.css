@@ -16,6 +16,31 @@
   scrollbar-gutter: stable;
 }
 .recap-scroll:has(.screenshot-dialog[open]) { overflow: hidden; }
+.journey-jumps {
+  position: fixed;
+  z-index: 4;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+}
+.journey-jumps button {
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid #f9d69d80;
+  border-radius: 999px;
+  background: #10151de8;
+  color: #fff5e4;
+  font: 600 .875rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.journey-jumps button:focus-visible {
+  outline: 2px solid #f9d69d;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .journey-jumps button:hover { background: #28333b; }
+}
 body { margin: 0; }
 img { display: block; max-width: 100%; }
 p { margin: 0; }

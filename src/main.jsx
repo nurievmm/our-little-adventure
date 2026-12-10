@@ -202,6 +202,64 @@ function Timeline({ heroes, snapshot }) {
   </section>;
 }
 
+function JumpControls({ journal, ready }) {
+  const [edges, setEdges] = useState({ atStart: true, atEnd: false });
+
+  useEffect(() => {
+    if (!ready) return;
+    const root = journal.current;
+    const scroller = root.parentElement;
+    const last = root.querySelector('.timeline-list')?.lastElementChild
+      ?? root.querySelector('.chapter-creation')?.lastElementChild;
+    let frame;
+
+    function update() {
+      frame = undefined;
+      const { scrollTop, scrollHeight, clientHeight } = scroller;
+      const atStart = scrollTop <= 2;
+      let atEnd = scrollHeight - clientHeight - scrollTop <= 2;
+      if (!atEnd && last && getComputedStyle(scroller).scrollSnapType !== 'none') {
+        const bounds = last.getBoundingClientRect();
+        const top = bounds.top - scroller.getBoundingClientRect().top;
+        const centered = getComputedStyle(last).scrollSnapAlign === 'center';
+        atEnd = bounds.height <= clientHeight + 2
+          && top <= (centered ? (clientHeight - bounds.height) / 2 : 0) + 2;
+      }
+      setEdges((current) => current.atStart === atStart && current.atEnd === atEnd
+        ? current : { atStart, atEnd });
+    }
+
+    function schedule() {
+      if (frame === undefined) frame = requestAnimationFrame(update);
+    }
+
+    update();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(root);
+    observer.observe(scroller);
+    scroller.addEventListener('scroll', schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      scroller.removeEventListener('scroll', schedule);
+    };
+  }, [journal, ready]);
+
+  function jump(toEnd) {
+    const scroller = journal.current.parentElement;
+    scroller.focus({ preventScroll: true });
+    scroller.scrollTo({ top: toEnd ? scroller.scrollHeight : 0, behavior: 'instant' });
+  }
+
+  if (!ready) return null;
+  return <div className="journey-jumps" role="group" aria-label="Jump to a timeline edge">
+    {!edges.atStart && <button type="button" onClick={() => jump(false)}
+      aria-label="Scroll to start"><span aria-hidden="true">↑</span> Start</button>}
+    {!edges.atEnd && <button type="button" onClick={() => jump(true)}
+      aria-label="Scroll to end"><span aria-hidden="true">↓</span> End</button>}
+  </div>;
+}
+
 function App() {
   const [snapshot, setSnapshot] = useState(undefined);
   const ready = snapshot !== undefined;
@@ -229,6 +287,7 @@ function App() {
       <Creation />
       <Timeline heroes={heroes} snapshot={snapshot} />
     </main>
+    <JumpControls journal={journal} ready={ready} />
   </div>;
 }
 
