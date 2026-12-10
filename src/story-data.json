@@ -74,8 +74,8 @@
         "screenshot": {
           "file": "screenshots/lailah-embrace-of-the-viper.webp",
           "alt": "Lailah Shemesh in green viper form in Wailing Caverns, with the Belt of the Fang in the loot log.",
-          "width": 2560,
-          "height": 1440
+          "width": 2048,
+          "height": 1152
         }
       }
     ]
@@ -160,8 +160,8 @@
       "screenshot": {
         "file": "screenshots/after-arugal.webp",
         "alt": "The party stands beside the defeated Archmage Arugal in Shadowfang Keep.",
-        "width": 3456,
-        "height": 2234
+        "width": 2048,
+        "height": 1324
       },
       "members": [
         "Allison Burgerrs",
@@ -178,8 +178,8 @@
       "screenshot": {
         "file": "screenshots/after-mutanus-nov26.webp",
         "alt": "Aloy Cosem, Edou Khil, Graag Gogkhilghak, Lailah Shemesh, and Saar Oathwell gather after defeating Mutanus the Devourer in Wailing Caverns.",
-        "width": 2560,
-        "height": 1440
+        "width": 2048,
+        "height": 1152
       },
       "members": [
         "Aloy Cosem",
@@ -197,8 +197,8 @@
       "screenshot": {
         "file": "screenshots/after-akumai-dec03.webp",
         "alt": "Classic Schmosby, Hehehehe Hahahaha, Lailah Shemesh, Lioren Aurelith, and Saar Oathwell gather beside the defeated Aku’mai in Blackfathom Deeps.",
-        "width": 2560,
-        "height": 1655
+        "width": 2048,
+        "height": 1324
       },
       "members": [
         "Classic Schmosby",
