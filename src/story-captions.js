@@ -98,6 +98,7 @@ export const encounterCaptions = {
 };
 
 export const rightCaptionScenes = new Set([
+  'boss/1092/2026-12-10T21:33:53.000Z',
   'Aloy Cosem/level/10',
   'Chipson Bomfrey/level/10',
   'Classic Schmosby/level/10',

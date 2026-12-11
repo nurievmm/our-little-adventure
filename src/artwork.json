@@ -21,6 +21,14 @@
     "rows": 2,
     "width": 1440
   },
+  "aloy-cosem-level20": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "6cdcdbcd5d",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Aloy Cosem holds a flaming crescent staff at a crossroads in Silverpine Forest."
+  },
   "blackfathom-akumai": {
     "columns": 1,
     "height": 1024,
@@ -472,6 +480,14 @@
     "revision": "4cf85ba24f",
     "rows": 1,
     "width": 1536
+  },
+  "shadowfang-arugal-dec10": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "45f6eb4aaa",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Aloy, Edou, Hehehehe Hahahaha with his mountain lion, Lailah in viper form, and Saar face Archmage Arugal inside Shadowfang Keep."
   },
   "skyborne": {
     "columns": 1,
