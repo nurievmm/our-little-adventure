@@ -489,6 +489,14 @@
     "width": 1536,
     "alt": "Aloy, Edou, Hehehehe Hahahaha with his mountain lion, Lailah in viper form, and Saar face Archmage Arugal inside Shadowfang Keep."
   },
+  "shadowfang-arugal-dec13": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "52fd8875af",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Edou Khil, Graag Gogkhilghak, and Saar Oathwell face Archmage Arugal in the Shadowfang Keep library."
+  },
   "skyborne": {
     "columns": 1,
     "height": 853,
@@ -643,6 +651,14 @@
     "revision": "2a7ee7c473",
     "rows": 1,
     "width": 1254
+  },
+  "work-chipson-bomfrey-engineering-300": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "cc45f9ddf5",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Chipson Bomfrey adjusts a brass repair automaton in a Gadgetzan workshop, with his mechanical squirrel on a shelf."
   },
   "work-chipson-bomfrey-progression": {
     "columns": 3,
