@@ -50,6 +50,14 @@
     "rows": 2,
     "width": 1440
   },
+  "chipson-bomfrey-level50": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "ec30eb1c29",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Chipson Bomfrey stands with his sword above the gates of Uldaman at dawn."
+  },
   "chipson-level30": {
     "columns": 1,
     "height": 853,
@@ -357,6 +365,14 @@
     "rows": 1,
     "width": 1536
   },
+  "lioren-aurelith-level40": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "0e0fec5bc5",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Lioren Aurelith stands beside a wind totem overlooking Thousand Needles."
+  },
   "lioren-aurelith": {
     "columns": 2,
     "height": 960,
@@ -532,6 +548,14 @@
     "rows": 1,
     "width": 1280
   },
+  "wailing-caverns-mutanus-dec09": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "3e03c6b51a",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Edou Khil, Graag Gogkhilghak, Hehehehe Hahahaha, and Saar Oathwell face Mutanus in Wailing Caverns."
+  },
   "wailing-caverns-mutanus-nov26": {
     "columns": 1,
     "height": 1024,
@@ -659,6 +683,14 @@
     "rows": 1,
     "width": 1536,
     "alt": "Chipson Bomfrey adjusts a brass repair automaton in a Gadgetzan workshop, with his mechanical squirrel on a shelf."
+  },
+  "work-chipson-bomfrey-first-aid-300": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "3abeae7191",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Chipson Bomfrey wraps a scout’s forearm with runecloth at a camp outside Kargath."
   },
   "work-chipson-bomfrey-progression": {
     "columns": 3,

@@ -18,6 +18,7 @@ const dungeonPaintings = {
   '15028/2026-11-26T23:22:38.000Z': 'wailing-caverns-mutanus-nov26',
   '6137/2026-11-30T20:59:18.000Z': 'blackfathom-akumai',
   '6137/2026-12-03T21:52:16.000Z': 'blackfathom-akumai-dec03',
+  '15028/2026-12-09T21:42:54.000Z': 'wailing-caverns-mutanus-dec09',
   '1092/2026-12-10T21:33:53.000Z': 'shadowfang-arugal-dec10',
   '1092/2026-12-12T23:37:43.000Z': 'shadowfang-arugal-dec13',
 };
