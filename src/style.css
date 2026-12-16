@@ -25,34 +25,31 @@
   gap: 8px;
 }
 .journey-jumps button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  inline-size: 44px;
-  min-block-size: 44px;
-  padding-inline: 0;
-  border: 1px solid #f9d69d80;
-  border-radius: 999px;
-  background: #10151de8;
-  color: #fff5e4;
-  font: 600 .875rem/1 system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 46px;
+  padding: 0;
+  border: 1px solid #bb9260;
+  border-radius: 15px;
+  background: radial-gradient(ellipse at 50% 12%, #514033, #231d20 62%, #17161c);
+  color: #ffe0a6;
+  box-shadow: inset 0 0 0 2px #17161c, inset 0 0 0 3px #d8a86845, 0 3px 12px #08080bb3;
   cursor: pointer;
 }
-.journey-jumps button span { display: none; }
-.journey-jumps svg { inline-size: 20px; block-size: 20px; }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
-  .journey-jumps button { inline-size: auto; padding-inline: 12px; }
-  .journey-jumps button span { display: inline; }
-  .journey-jumps svg { inline-size: 16px; block-size: 16px; }
-}
+.journey-jumps svg { inline-size: 23px; block-size: 23px; }
 .journey-jumps button:focus-visible {
   outline: 2px solid #f9d69d;
   outline-offset: 3px;
 }
 @media (hover: hover) {
-  .journey-jumps button:hover { background: #28333b; }
+  .journey-jumps button:hover {
+    border-color: #ffe0a6;
+    background: radial-gradient(ellipse at 50% 12%, #6f5138, #30242a 68%, #17161c);
+    color: #fff5e4;
+  }
 }
+.journey-jumps button:active { background: #17161c; }
 body { margin: 0; }
 img { display: block; max-width: 100%; }
 p { margin: 0; }

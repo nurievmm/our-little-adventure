@@ -205,8 +205,8 @@ function Timeline({ heroes, snapshot }) {
 
 function JumpArrow({ down = false }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={down ? 'M12 5v14m-5-5 5 5 5-5' : 'M12 19V5m-5 5 5-5 5 5'} />
+    strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 4h10M12 20V8m-4 4 4-4 4 4" transform={down ? 'rotate(180 12 12)' : undefined} />
   </svg>;
 }
 
@@ -262,9 +262,9 @@ function JumpControls({ journal, ready }) {
   if (!ready) return null;
   return <div className="journey-jumps" role="group" aria-label="Jump to a timeline edge">
     {!edges.atStart && <button type="button" onClick={() => jump(false)}
-      aria-label="Scroll to start"><JumpArrow /><span>Start</span></button>}
+      aria-label="Scroll to start"><JumpArrow /></button>}
     {!edges.atEnd && <button type="button" onClick={() => jump(true)}
-      aria-label="Scroll to end"><JumpArrow down /><span>End</span></button>}
+      aria-label="Scroll to end"><JumpArrow down /></button>}
   </div>;
 }
 
