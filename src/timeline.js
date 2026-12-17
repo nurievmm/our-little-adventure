@@ -87,6 +87,7 @@ function legacyMilestones(legacy) {
     .filter(([, event]) => event.id !== 62004 || !event.members.includes('Chipson Bomfrey'))
     .map(([key, event]) => ({
       ...event,
+      title: event.skill ? event.skill + ' skill ' + event.cap : event.title,
       key: 'legacy/' + key,
       kind: 'legacy',
     }));
@@ -153,7 +154,7 @@ function powerMilestones(hero, snapshot, records, legacy) {
       events.push({
         ...milestoneDate(historical, recorded),
         key: hero.name + '/' + skill + '/' + cap, kind: 'profession', hero, skill, cap,
-        title: skill + ' ' + cap,
+        title: skill + ' skill ' + cap,
       });
     }
   }
