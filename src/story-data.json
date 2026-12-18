@@ -68,7 +68,9 @@
     "boss/15028/2026-12-09T21:42:54.000Z",
     "Chipson Bomfrey/level/50",
     "Chipson Bomfrey/First Aid/300",
-    "Lioren Aurelith/level/40"
+    "Lioren Aurelith/level/40",
+    "boss/6137/2026-12-17T21:21:36.000Z",
+    "Lior Shadowlord/level/30"
   ],
   "creationTimes": {},
   "manualMilestones": {
@@ -232,6 +234,25 @@
         "Graag Gogkhilghak",
         "Hehehehe Hahahaha",
         "Saar Oathwell"
+      ]
+    },
+    {
+      "id": 6137,
+      "dungeon": "Blackfathom Deeps",
+      "boss": "Aku'mai",
+      "at": "2026-12-17T21:21:36.000Z",
+      "screenshot": {
+        "file": "screenshots/after-akumai-dec17.webp",
+        "alt": "Lior Shadowlord, Graag Gogkhilghak, Edou Khil, Lailah Shemesh in bear form, and Classic Schmosby gather at the shrine in Blackfathom Deeps.",
+        "width": 2560,
+        "height": 1440
+      },
+      "members": [
+        "Classic Schmosby",
+        "Edou Khil",
+        "Graag Gogkhilghak",
+        "Lailah Shemesh",
+        "Lior Shadowlord"
       ]
     }
   ],

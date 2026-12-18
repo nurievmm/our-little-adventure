@@ -43,6 +43,14 @@
     "rows": 1,
     "width": 1536
   },
+  "blackfathom-akumai-dec17": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "f1a45ceb96",
+    "rows": 1,
+    "width": 1536,
+    "alt": "The five adventurers gather beneath the naga statue in Blackfathom Deeps, with the defeated Aku’mai behind them."
+  },
   "chipson-bomfrey": {
     "columns": 2,
     "height": 960,
@@ -364,6 +372,14 @@
     "revision": "e08ddb2859",
     "rows": 1,
     "width": 1536
+  },
+  "lior-shadowlord-level30": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "b33023eff1",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Lior Shadowlord channels shadow magic around his Crescent Staff in the Ruins of Lordaeron."
   },
   "lioren-aurelith-level40": {
     "columns": 1,

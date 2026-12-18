@@ -21,6 +21,7 @@ const dungeonPaintings = {
   '15028/2026-12-09T21:42:54.000Z': 'wailing-caverns-mutanus-dec09',
   '1092/2026-12-10T21:33:53.000Z': 'shadowfang-arugal-dec10',
   '1092/2026-12-12T23:37:43.000Z': 'shadowfang-arugal-dec13',
+  '6137/2026-12-17T21:21:36.000Z': 'blackfathom-akumai-dec17',
 };
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
