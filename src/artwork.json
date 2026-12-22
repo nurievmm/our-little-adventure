@@ -46,7 +46,7 @@
   "blackfathom-akumai-dec17": {
     "columns": 1,
     "height": 1024,
-    "revision": "2dbcf88197",
+    "revision": "9c98be0e76",
     "rows": 1,
     "width": 1536,
     "alt": "The five adventurers gather beneath the naga statue in Blackfathom Deeps."
@@ -131,21 +131,21 @@
   "edou-khil-level10": {
     "columns": 1,
     "height": 1024,
-    "revision": "3b8ce5a574",
+    "revision": "1aea05c3c9",
     "rows": 1,
     "width": 1536
   },
   "edou-khil-level20": {
     "columns": 1,
     "height": 1024,
-    "revision": "b02a8e06cb",
+    "revision": "121f391d36",
     "rows": 1,
     "width": 1536
   },
     "edou-khil-level30": {
       "columns": 1,
       "height": 1024,
-      "revision": "19e879dbda",
+      "revision": "f81cd53248",
       "rows": 1,
       "width": 1536,
       "alt": "Edou Khil stands on a bluff above Shadowprey Village, carrying a bone mace and a rune-marked shield."
@@ -427,7 +427,7 @@
   "lordaeron-2-varied": {
     "columns": 1,
     "height": 960,
-    "revision": "2a8079548f",
+    "revision": "e0bbf5e6e8",
     "rows": 1,
     "width": 1440
   },
@@ -524,7 +524,7 @@
   "shadowfang-arugal-dec10": {
     "columns": 1,
     "height": 1024,
-    "revision": "c392e32eda",
+    "revision": "efe99fe5b2",
     "rows": 1,
     "width": 1536,
     "alt": "Aloy, Edou, Hehehehe Hahahaha with his mountain lion, Lailah in viper form, and Saar advance up the steps toward Archmage Arugal inside Shadowfang Keep."
@@ -532,7 +532,7 @@
   "shadowfang-arugal-dec13": {
     "columns": 1,
     "height": 1024,
-    "revision": "676e42c4d3",
+    "revision": "4c9ff53d93",
     "rows": 1,
     "width": 1536,
     "alt": "Edou Khil, Graag Gogkhilghak, and Saar Oathwell face Archmage Arugal in the Shadowfang Keep library."
@@ -575,7 +575,7 @@
   "wailing-caverns-mutanus-dec09": {
     "columns": 1,
     "height": 1024,
-    "revision": "589d0d2d5d",
+    "revision": "e0312c3271",
     "rows": 1,
     "width": 1536,
     "alt": "Edou Khil, Graag Gogkhilghak, Hehehehe Hahahaha, and Saar Oathwell face Mutanus in Wailing Caverns."
@@ -583,7 +583,7 @@
   "wailing-caverns-mutanus-nov26": {
     "columns": 1,
     "height": 1024,
-    "revision": "9b92495d93",
+    "revision": "3838eb2ea7",
     "rows": 1,
     "width": 1536
   },
