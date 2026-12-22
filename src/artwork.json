@@ -727,10 +727,10 @@
   "work-chipson-bomfrey-mining-300": {
     "columns": 1,
     "height": 1024,
-    "revision": "dbfe1f2a29",
+    "revision": "2a9c678ffc",
     "rows": 1,
     "width": 1536,
-    "alt": "Chipson Bomfrey crouches beside a freshly exposed Dark Iron ore vein in the Slag Pit."
+    "alt": "Chipson Bomfrey crouches and runs his gloved fingers over a freshly exposed Dark Iron ore vein in the Slag Pit."
   },
   "work-chipson-bomfrey-progression": {
     "columns": 3,
