@@ -107,6 +107,14 @@
     "rows": 1,
     "width": 1536
   },
+  "dalaran-shade-of-the-archmage": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "3446b58686",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Allison Burgerrs, Classic Schmosby, Dargor Springhill, and Lioren Aurelith confront the Shade of the Archmage in Dalaran's Purple Parlor."
+  },
   "dargor-springhill": {
     "columns": 2,
     "height": 960,
@@ -685,6 +693,14 @@
     "rows": 1,
     "width": 1536
   },
+  "work-chipson-bomfrey-enchanting-300": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "cc9de65f0e",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Chipson Bomfrey examines the magic settling into a blade at an Undercity enchanting bench."
+  },
   "work-chipson-bomfrey-engineering-150": {
     "columns": 1,
     "height": 1254,
@@ -707,6 +723,14 @@
     "rows": 1,
     "width": 1536,
     "alt": "Chipson Bomfrey wraps a scout’s forearm with runecloth at a camp outside Kargath."
+  },
+  "work-chipson-bomfrey-mining-300": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "dbfe1f2a29",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Chipson Bomfrey crouches beside a freshly exposed Dark Iron ore vein in the Slag Pit."
   },
   "work-chipson-bomfrey-progression": {
     "columns": 3,
@@ -972,6 +996,14 @@
       "Fishing"
     ],
     "width": 1440
+  },
+  "work-lioren-aurelith-alchemy-300": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "18963b8bfe",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Lioren Aurelith pours an elixir into a copper-and-glass retort overlooking Thunder Bluff."
   },
   "work-lioren-aurelith-progression": {
     "columns": 2,

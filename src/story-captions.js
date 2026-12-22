@@ -95,6 +95,16 @@ export const encounterCaptions = {
       'Lailah Shemesh': [79, 58],
     },
   },
+  'dalaran-shade-of-the-archmage': {
+    title: 'The party defeats the Shade of the Archmage',
+    captionSide: 'right',
+    names: {
+      'Classic Schmosby': [13, 12],
+      'Allison Burgerrs': [18, 83],
+      'Dargor Springhill': [35, 18],
+      'Lioren Aurelith': [52, 80],
+    },
+  },
 };
 
 export const rightCaptionScenes = new Set([
