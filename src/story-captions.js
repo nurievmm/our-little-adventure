@@ -118,6 +118,13 @@ export const rightCaptionScenes = new Set([
   'Lailah Primali/level/10',
 ]);
 
+export function legacyLevelCaption(event) {
+  if (event.kind === 'legacy' && event.id === 62005 && event.level === 60 &&
+      event.members?.length === 1 && event.members[0] === 'Chipson Bomfrey') {
+    return 'Chipson Bomfrey reaches level 60';
+  }
+}
+
 export function milestoneCaption(event, encounter) {
   if (encounter) return encounter.title;
   const name = event.hero?.name;

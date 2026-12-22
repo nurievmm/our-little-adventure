@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
-import { encounterCaptions, milestoneCaption, rightCaptionScenes } from './story-captions.js';
+import { encounterCaptions, legacyLevelCaption, milestoneCaption, rightCaptionScenes } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useRecapTransitions } from './useRecapTransitions.js';
 import { useSceneMotion } from './useSceneMotion.js';
@@ -147,7 +147,8 @@ function Scene({ event, roster }) {
   const art = painting ?? (event.hero && heroPainting(event.hero.name, event.hero.level));
   const subject = event.hero?.name ?? event.title;
   const encounter = encounterCaptions[painting?.key];
-  const title = milestoneCaption(event, encounter);
+  const levelCaption = legacyLevelCaption(event);
+  const title = levelCaption ?? milestoneCaption(event, encounter);
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
@@ -164,7 +165,7 @@ function Scene({ event, roster }) {
             <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />
           </div>}
         </header>
-        {event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
+        {!levelCaption && event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
       </div>
     </div>
   </article>;
@@ -172,13 +173,12 @@ function Scene({ event, roster }) {
 
 function TextMilestone({ event }) {
   const participants = event.hero?.name ?? event.members?.join(', ');
-  const isMasterRogue = event.kind === 'legacy' && event.id === 62005 && event.level === 60 &&
-    event.members?.length === 1 && event.members[0] === 'Chipson Bomfrey';
+  const levelCaption = legacyLevelCaption(event);
   return <article className="text-milestone">
     <EventTime event={event} />
     {event.dungeon && <p>{event.dungeon}</p>}
-    <h3>{isMasterRogue ? 'Chipson Bomfrey reaches level 60' : event.title}</h3>
-    {!isMasterRogue && participants && <p>{participants}</p>}
+    <h3>{levelCaption ?? event.title}</h3>
+    {!levelCaption && participants && <p>{participants}</p>}
     {event.screenshot && <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />}
   </article>;
 }

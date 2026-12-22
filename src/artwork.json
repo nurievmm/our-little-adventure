@@ -66,6 +66,14 @@
     "width": 1536,
     "alt": "Chipson Bomfrey stands with his sword above the gates of Uldaman at dawn."
   },
+  "chipson-bomfrey-level60": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "4496cc278a",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Chipson Bomfrey crouches on a stone gallery inside Blackrock Mountain, overlooking a chain-suspended span."
+  },
   "chipson-level30": {
     "columns": 1,
     "height": 853,
