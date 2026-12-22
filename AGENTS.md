@@ -13,8 +13,25 @@ These are the standing preferences for the WoW Forever journal. Follow the user'
 
 - Use the journal's atmospheric painterly fantasy style. Use the creation scenes or **Lior Shadowlord reaches level 30** as references for visible brushwork, matte materials, softer light, and restrained magic effects. Set scenes in recognizable Warcraft locations. Use screenshots as references for character forms, architecture, and perspective when supplied.
 - Keep each character's identity, race, class, gear, and companions consistent with the milestone. Use gear recorded closest to the event when available. Aloy Cosem uses fire magic. Hehehehe Hahahaha's default pet is the Starving Mountain Lion, with milestone-specific exceptions. Follow the recorded form or the user's direction for Lailah. For combat scenes without more specific evidence, use bear form at levels 10–19 and vary bear and cat from level 20 onward. Use viper form when the milestone calls for the Embrace of the Viper transformation.
-- Check hands, feet, tusks, grips, and equipment close up before publishing. Trolls and tauren have two fingers and one opposing thumb per hand. Darkspear feet show two forward-facing toes, and tusks should visibly emerge from the mouth. Check that left and right hands match their arms, weapons connect to grips, and shields face the threat where applicable. Allison Burgerrs has a metal lower jaw.
+- Check tusks and equipment close up before publishing. Darkspear tusks should visibly emerge from the mouth. Allison Burgerrs has a metal lower jaw.
 - For a targeted art correction, start from the current revision and preserve earlier approved changes. Compare the edited detail and the full composition with the source so a local fix does not change the overall style.
+
+## WoW Forever anatomy references
+
+Use the character's in-game screenshot or the matching player model for the race, body type, and form. These are the defaults for the current roster.
+
+| Race | Hands | Feet |
+| --- | --- | --- |
+| Darkspear troll | Two fingers and one opposing thumb per hand. | Two toes point forward. Show the rear heel digit when the angle and model expose it. [WoW game guide](https://media.battle.net/documents/wow/WoW-BradyGAMES-enUS-Guide.pdf#page=24) · [Jungle troll anatomy](https://warcraft.wiki.gg/wiki/Jungle_Trolls) |
+| Tauren | Two fingers and one opposing thumb per hand. Use broad nails when visible. | Cloven hooves with two halves per hoof. [Warcraft Wiki](https://warcraft.wiki.gg/wiki/Tauren) · [Blizzard's tauren model preview](https://www.bluetracker.gg/wow/topic/us-en/14905496-artcraftbody-moovin/) |
+| Orc | Four fingers and one thumb per hand. | Use five toes as the barefoot illustration default and follow the actual model and footwear for visible details. [WoW Forever orc models](https://www.warcrafttavern.com/forever/guides/orc) |
+| Undead (Forsaken) | Four fingers and one thumb per hand by default. Match exposed bones or joints to the character model. | Use five toes as the barefoot illustration default. Match any exposed bone and footwear to the character model. [WoW Forever undead models](https://www.warcrafttavern.com/forever/guides/undead) |
+| Windshaper Skyborne (humanoid) | Four fingers and one thumb per hand. | Use five toes as the barefoot illustration default and match visible details to the model. [Blizzard's Skyborne overview](https://news.blizzard.com/en-us/article/24302071/wow-forever-meet-the-new-skyborne) · [WoW Forever client renders](https://foreverdb.net/article/datamined-skyborne-galestriders) |
+
+- For Lailah's bear and cat forms, match the paws and leg anatomy to the specific Skyborne form. Embrace of the Viper snake form has no limbs. For companions, bosses, and other races or forms, use a reference for that specific model. [WoW Forever druid form references](https://www.zockify.com/forever/druid/forms/)
+- After every image generation or edit, including touch-ups and retries, review the whole image and zoom in on every character's visible hands, legs, and feet. Count visible digits against the reference. Check where cropped or obscured limbs would sit and that their occlusion reads clearly.
+- Trace each limb from the character's torso through the shoulder, elbow, and wrist or through the hip, knee, and ankle. Verify left and right from the character's perspective, including thumb placement. Check for mirrored, duplicate, or disconnected limbs, natural joint angles, believable footing or weight, and grips that physically connect to the weapon or item. Check that shields face the threat where applicable.
+- Fix anatomy errors and repeat the close-up review on the resulting image before adding or replacing the artwork on the site. Check the other characters again after a local correction.
 
 ## Site presentation and verification
 
