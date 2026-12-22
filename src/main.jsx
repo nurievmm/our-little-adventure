@@ -172,11 +172,13 @@ function Scene({ event, roster }) {
 
 function TextMilestone({ event }) {
   const participants = event.hero?.name ?? event.members?.join(', ');
+  const isMasterRogue = event.kind === 'legacy' && event.id === 62005 && event.level === 60 &&
+    event.members?.length === 1 && event.members[0] === 'Chipson Bomfrey';
   return <article className="text-milestone">
     <EventTime event={event} />
     {event.dungeon && <p>{event.dungeon}</p>}
-    <h3>{event.title}</h3>
-    {participants && <p>{participants}</p>}
+    <h3>{isMasterRogue ? 'Chipson Bomfrey reaches level 60' : event.title}</h3>
+    {!isMasterRogue && participants && <p>{participants}</p>}
     {event.screenshot && <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />}
   </article>;
 }
