@@ -4,7 +4,7 @@ These are the standing preferences for the WoW Forever journal. Follow the user'
 
 ## Milestones and data
 
-- Publish milestones the party or character has already achieved. Use Battle.net and roster history for dates. Keep dates approximate when the evidence gives a range or a first observation. Hide unavailable dates and dates before the evening of November 15, using any known dates for ordering. Display dates in Israel time.
+- Publish milestones the party or character has already achieved. Use Battle.net and roster history for dates. Keep dates approximate when the evidence gives a range or a first observation. Hide unavailable dates and dates before the evening of November 15, using any known dates for ordering. Display dates in Israel time with clock times shown to the minute. Keep full timestamps in the data for ordering and matching milestones.
 - Include character creation, each 10-level milestone, relevant Legacy unlocks, qualifying dungeon boss kills with at least three roster members, and each character's first honorable kill. Check the party roster against the available evidence. For level 25 class unlocks, name the character of that class.
 - For primary and secondary professions, show only verified maximum skill milestones. Include the profession and numeric skill value in the headline, such as **Engineering skill 300**. Exclude Spelunker achievements. When checking for new data, check maximum faction reputation across the roster and show a block when a character reaches the cap.
 - Automatic updates should append new milestones as text. Add original artwork when the user asks for illustrations. Use supplied screenshots in the matching milestone's **View screenshot** control, keeping them legible at full size.
