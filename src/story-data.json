@@ -25,11 +25,13 @@
     {"key": "Lior Shadowlord/level/10", "hideDate": true},
     {"key": "Lailah Primali/level/10", "hideDate": true},
     {"key": "Chipson Bomfrey/level/20", "hideDate": true},
+    {"key": "boss/15027/2026-11-12T20:56:08.000Z", "hideDate": true},
     {"key": "boss/15027/2026-11-12T22:38:55.000Z", "hideDate": true},
     {"key": "Lioren Aurelith/level/20", "hideDate": true},
     {"key": "Chipson Bomfrey/level/30", "hideDate": true},
     {"key": "Edou Khil/level/20", "hideDate": true},
     {"key": "Chipson Bomfrey/level/40", "hideDate": true},
+    {"key": "boss/63571/2026-11-15T20:52:05.000Z"},
     {"key": "boss/63570/2026-11-16T21:22:07.000Z"},
     {"key": "Classic Schmosby/pvp"},
     {"key": "Saar Oathwell/pvp"},
@@ -96,6 +98,50 @@
     ]
   },
   "dungeonRuns": [
+    {
+      "id": 15027,
+      "dungeon": "Ragefire Chasm",
+      "boss": "Bazzalan",
+      "at": "2026-11-12T20:56:08.000Z",
+      "art": "ragefire-bazzalan-nov12-early",
+      "minimumPartySize": 2,
+      "members": ["Dargor Springhill", "Lioren Aurelith"]
+    },
+    {
+      "id": 63571,
+      "dungeon": "Ruins of Lordaeron",
+      "boss": "Rath’mael",
+      "at": "2026-11-15T20:52:05.000Z",
+      "art": "lordaeron-rathmael-nov15",
+      "minimumPartySize": 2,
+      "members": ["Dargor Springhill", "Lioren Aurelith"]
+    },
+    {
+      "id": 6139,
+      "dungeon": "Razorfen Kraul",
+      "boss": "Charlga Razorflank",
+      "at": "2026-12-19T14:52:49.000Z",
+      "art": "razorfen-kraul-charlga-dec19",
+      "minimumPartySize": 2,
+      "members": ["Chipson Bomfrey", "Lioren Aurelith"]
+    },
+    {
+      "key": "boss/excavation-relic-guardian-before-dec21",
+      "dungeon": "Excavation Site: Wetlands",
+      "boss": "Relic Guardian",
+      "by": "2026-12-21T10:25:20.538Z",
+      "art": "excavation-relic-guardian-before-dec21",
+      "members": ["Allison Burgerrs", "Classic Schmosby", "Dargor Springhill"],
+      "possibleMembers": ["Dargor Springhill"]
+    },
+    {
+      "key": "boss/excavation-relic-guardian-dec25",
+      "dungeon": "Excavation Site: Wetlands",
+      "boss": "Relic Guardian",
+      "by": "2026-12-25T01:49:33.000Z",
+      "art": "excavation-relic-guardian-dec25",
+      "members": ["Edou Khil", "Graag Gogkhilghak", "Hehehehe Hahahaha", "Saar Oathwell"]
+    },
     {
       "id": 15027,
       "dungeon": "Ragefire Chasm",

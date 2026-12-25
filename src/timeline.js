@@ -7,6 +7,7 @@ export const accountOf = (hero) => accountByHero.get(hero) ?? hero;
 const illustratedKeys = new Set([
   ...story.timelineOrder.map(({ key }) => key),
   ...story.illustratedMilestones,
+  ...story.dungeonRuns.filter(({ art }) => art).map(({ id, at, key }) => key ?? 'boss/' + id + '/' + at),
   ...Object.values(story.manualMilestones).flatMap((milestones) => milestones.map(({ key }) => key)),
 ]);
 export const isIllustratedMilestone = (event) => illustratedKeys.has(event.key);
@@ -96,7 +97,7 @@ function legacyMilestones(legacy) {
 function bossMilestones(bossMatches) {
   const keyOf = (event) => {
     const at = timeKey(event.at);
-    return at && event.id + '/' + at;
+    return event.key ?? (at && 'boss/' + event.id + '/' + at);
   };
   return [...mergeTimed(story.dungeonRuns, bossMatches, keyOf)].flatMap(([key, event]) => {
     const playerCounts = new Map();
@@ -105,8 +106,8 @@ function bossMilestones(bossMatches) {
       playerCounts.set(player, (playerCounts.get(player) ?? 0) + 1);
     }
     const members = event.members.filter((name) => playerCounts.get(accountOf(name)) === 1);
-    return members.length >= 3 ? [{
-      ...event, members: members.sort(), key: 'boss/' + key, kind: 'boss', title: event.boss,
+    return members.length >= (event.minimumPartySize ?? 3) ? [{
+      ...event, members: members.sort(), key, kind: 'boss', title: event.boss,
     }] : [];
   });
 }

@@ -87,7 +87,7 @@ function Creation() {
   </section>;
 }
 
-function Party({ members, positions }) {
+function Party({ members, positions, possibleMembers = [] }) {
   const anchored = members.every((name) => positions?.[name]);
   const cast = anchored ? [...members].sort((a, b) => positions[a][0] - positions[b][0]) : members;
   return <ul className={anchored ? 'story-party story-party-anchored' : 'story-party'} aria-label="Party members">
@@ -95,7 +95,7 @@ function Party({ members, positions }) {
       const style = anchored
         ? { '--name-x': positions[name][0] + '%', '--name-y': positions[name][1] + '%', '--name-order': index }
         : undefined;
-      return <li key={name} style={style}>{name}</li>;
+      return <li key={name} style={style}>{name}{possibleMembers.includes(name) && ' (possibly)'}</li>;
     })}
   </ul>;
 }
@@ -161,7 +161,7 @@ function Scene({ event, roster }) {
             <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />
           </div>}
         </header>
-        {!levelCaption && event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
+        {!levelCaption && event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} possibleMembers={event.possibleMembers} />}
       </div>
     </div>
   </article>;

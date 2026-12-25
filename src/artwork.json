@@ -1052,5 +1052,45 @@
       "Mining"
     ],
     "width": 1280
+  },
+  "excavation-relic-guardian-before-dec21": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "c8310de585",
+    "rows": 1,
+    "width": 1536,
+    "alt": "An imagined view of the earlier Excavation Site clear with Allison Burgerrs, Classic Schmosby, and possible participant Dargor Springhill near the Relic Guardian."
+  },
+  "excavation-relic-guardian-dec25": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "cbb133bac1",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Saar Oathwell, Edou Khil, Graag Gogkhilghak, and Hehehehe Hahahaha with his mountain lion face the stone Relic Guardian in the Wetlands."
+  },
+  "lordaeron-rathmael-nov15": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "3fdaaa8c11",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Dargor Springhill and Lioren Aurelith face Rath’mael among the broken walls and headstones of the Lordaeron Graveyard."
+  },
+  "ragefire-bazzalan-nov12-early": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "338eb10e3c",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Dargor Springhill and Lioren Aurelith meet Bazzalan on a volcanic ledge in Ragefire Chasm."
+  },
+  "razorfen-kraul-charlga-dec19": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "f31edfeb2f",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Chipson Bomfrey and Lioren Aurelith confront Charlga Razorflank beneath the giant thorns of Razorfen Kraul."
   }
 }

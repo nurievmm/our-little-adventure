@@ -1,5 +1,37 @@
 // Label positions are percentages of each finished dungeon painting.
 export const encounterCaptions = {
+  'ragefire-bazzalan-nov12-early': {
+    title: 'Bazzalan falls in the chasm',
+    captionSide: 'right',
+    names: { 'Dargor Springhill': [20, 15], 'Lioren Aurelith': [41, 32] },
+  },
+  'lordaeron-rathmael-nov15': {
+    title: 'Rath’mael falls in the graveyard',
+    names: { 'Dargor Springhill': [57, 78], 'Lioren Aurelith': [80, 87] },
+  },
+  'razorfen-kraul-charlga-dec19': {
+    title: 'The party defeats Charlga Razorflank',
+    captionSide: 'right',
+    names: { 'Chipson Bomfrey': [16, 89], 'Lioren Aurelith': [34, 84] },
+  },
+  'excavation-relic-guardian-before-dec21': {
+    title: 'An earlier Relic Guardian clear',
+    names: {
+      'Allison Burgerrs': [75, 92],
+      'Classic Schmosby': [90, 65],
+      'Dargor Springhill': [64, 46],
+    },
+  },
+  'excavation-relic-guardian-dec25': {
+    title: 'The party defeats Relic Guardian',
+    captionSide: 'right',
+    names: {
+      'Edou Khil': [29, 29],
+      'Graag Gogkhilghak': [14, 28],
+      'Hehehehe Hahahaha': [11, 86],
+      'Saar Oathwell': [42, 84],
+    },
+  },
   'ragefire-1': {
     title: 'Bazzalan falls in the chasm',
     names: {

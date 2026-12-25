@@ -68,6 +68,7 @@ export function eventPainting(event, roster) {
     return painting(event.art) ?? { ...event.screenshot, columns: 1, rows: 1, panel: 0 };
   }
   if (event.kind === 'boss') {
+    if (event.art) return painting(event.art);
     const timestamp = new Date(event.at).toISOString();
     return painting(dungeonPaintings[event.id + '/' + timestamp]);
   }
