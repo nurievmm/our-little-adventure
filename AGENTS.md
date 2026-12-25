@@ -9,6 +9,13 @@ These are the standing preferences for the WoW Forever journal. Follow the user'
 - For primary and secondary professions, show only verified maximum skill milestones. Include the profession and numeric skill value in the headline, such as **Engineering skill 300**. Exclude Spelunker achievements. When checking for new data, check maximum faction reputation across the roster and show a block when a character reaches the cap.
 - Automatic updates should append new milestones as text. Add original artwork when the user asks for illustrations. Use supplied screenshots in the matching milestone's **View screenshot** control, keeping them legible at full size.
 
+### Verifying dungeon completions
+
+- Start with a current Battle.net snapshot and compare it with the previous one. Look for matching final-boss counters and kill timestamps across the roster. If the published snapshot predates the reported run, refresh it through the existing sync workflow before drawing conclusions.
+- If the boss is missing from the counters, check the official WoW Forever Armory dungeon achievement criteria for the likely participants. Use the character's `/achievements/dungeons` page or its public `/achievements/dungeons/model.json` data. Read the completion flag for the named dungeon under the relevant achievement, even when the overall achievement is incomplete. Legacy criteria are account-wide, so use them as evidence of completion on that account. The party roster requires separate evidence.
+- Compare equipped gear in the snapshots before and after the reported run and verify the source of any new bind-on-pickup items against WoW Forever loot tables. Final-boss loot corroborates a clear. Loot from earlier bosses corroborates participation in the dungeon. A gear change dates when the item was observed equipped, and an Armory profile update dates only the profile refresh. Use clustered updates as supporting context and use an approximate date or range unless a kill counter, dated screenshot, or combat log establishes the kill time.
+- Use matching counters, a screenshot, a combat log, or the user's confirmed lineup to establish who was in the party. Keep the three-roster-member threshold for a site block. Record the dungeon or final-boss milestone itself and keep Spelunker achievements off the timeline.
+
 ## Illustrations
 
 - Use the journal's atmospheric painterly fantasy style. Use the creation scenes or **Lior Shadowlord reaches level 30** as references for visible brushwork, matte materials, softer light, and restrained magic effects. Set scenes in recognizable Warcraft locations. Use screenshots as references for character forms, architecture, and perspective when supplied.
