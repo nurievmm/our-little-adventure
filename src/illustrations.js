@@ -25,6 +25,11 @@ const dungeonPaintings = {
   '63572/2026-12-21T20:46:32.000Z': 'dalaran-shade-of-the-archmage',
 };
 
+const legacyPaintings = {
+  'legacy/Chipson Bomfrey/62382/2026-12-24T10:05:00.000Z': 'chipson-bomfrey-explorer',
+  'legacy/Lioren Aurelith/62007/2026-12-28T18:40:00.000Z': 'lioren-aurelith-level45',
+};
+
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export function painting(key, panel = 0) {
@@ -75,6 +80,8 @@ export function eventPainting(event, roster) {
   if (event.kind === 'pvp') return painting('pvp-' + slug(event.hero.name));
   if (event.kind === 'level') return heroPainting(event.hero.name, event.level);
   if (event.kind === 'profession') return professionPainting(event.hero, event.skill, event.cap);
+  const legacyArt = painting(legacyPaintings[event.key]);
+  if (legacyArt) return legacyArt;
   const heroes = event.members.map((name) => roster.get(name)).filter(Boolean);
   if (event.skill) return heroes.map((hero) => professionPainting(hero, event.skill, event.cap)).find(Boolean);
   const hero = heroes.find(({ className }) => className === event.className) ?? heroes[0];

@@ -141,6 +141,9 @@ export const encounterCaptions = {
 
 export const rightCaptionScenes = new Set([
   'boss/1092/2026-12-10T21:33:53.000Z',
+  'Saar Oathwell/level/30',
+  'Hehehehe Hahahaha/level/30',
+  'legacy/Lioren Aurelith/62007/2026-12-28T18:40:00.000Z',
   'Aloy Cosem/level/10',
   'Chipson Bomfrey/level/10',
   'Classic Schmosby/level/10',

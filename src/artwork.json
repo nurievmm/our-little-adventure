@@ -1092,5 +1092,45 @@
     "rows": 1,
     "width": 1536,
     "alt": "Chipson Bomfrey and Lioren Aurelith confront Charlga Razorflank beneath the giant thorns of Razorfen Kraul."
+  },
+  "chipson-bomfrey-explorer": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "9f54fa6a3f",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Chipson Bomfrey studies a map of Azeroth above the harbor at Booty Bay."
+  },
+  "hehehehe-hahahaha-level30": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "e88079116a",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Hehehehe Hahahaha walks a Hillsbrad trail with his bow and tawny mountain lion."
+  },
+  "lioren-aurelith-level45": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "5bda7461e9",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Lioren Aurelith stands beside a carved shaman totem among the forest ruins of Feralas."
+  },
+  "saar-oathwell-level30": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "3669693199",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Saar Oathwell carries his sword and buckler outside Hammerfall in the Arathi Highlands."
+  },
+  "work-lioren-aurelith-herbalism-300": {
+    "columns": 1,
+    "height": 1024,
+    "revision": "053bcb3f0a",
+    "rows": 1,
+    "width": 1536,
+    "alt": "Lioren Aurelith gathers Dreamfoil beside a case of carefully sorted herbs in Felwood."
   }
 }
