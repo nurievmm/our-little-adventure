@@ -80,7 +80,9 @@ function mergeTimed(source, current, keyOf) {
 function legacyMilestones(legacy) {
   const keyOf = (event) => {
     const at = timeKey(event.at);
-    return at && [accountOf(event.members[0]), event.id, at].join('/');
+    // Battle.net reports the Explorer unlock under both Legacy achievement IDs.
+    const id = event.id === 64015 ? 62382 : event.id;
+    return at && [accountOf(event.members[0]), id, at].join('/');
   };
   return [...mergeTimed(story.legacy, legacy, keyOf)]
     .filter(([, event]) => event.level !== 25 && !isHiddenProfessionAchievement(event))

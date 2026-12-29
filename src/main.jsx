@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import roster from './roster.json';
 import { isIllustratedMilestone, journeyMilestones, validTime } from './timeline.js';
 import { eventPainting, formations, heroPainting, painting } from './illustrations.js';
-import { encounterCaptions, legacyLevelCaption, milestoneCaption, rightCaptionScenes } from './story-captions.js';
+import { encounterCaptions, legacyCaption, milestoneCaption, rightCaptionScenes } from './story-captions.js';
 import { useReadingPosition } from './useReadingPosition.js';
 import { useRecapTransitions } from './useRecapTransitions.js';
 import { useSceneMotion } from './useSceneMotion.js';
@@ -143,8 +143,8 @@ function Scene({ event, roster }) {
   const art = painting ?? (event.hero && heroPainting(event.hero.name, event.hero.level));
   const subject = event.hero?.name ?? event.title;
   const encounter = encounterCaptions[painting?.key];
-  const levelCaption = legacyLevelCaption(event);
-  const title = levelCaption ?? milestoneCaption(event, encounter);
+  const headline = legacyCaption(event);
+  const title = headline ?? milestoneCaption(event, encounter);
   const captionSide = encounter?.captionSide ?? (rightCaptionScenes.has(event.key) ? 'right' : undefined);
   return <article className="milestone">
     <div className="scene-backdrop" aria-hidden="true">
@@ -161,7 +161,7 @@ function Scene({ event, roster }) {
             <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />
           </div>}
         </header>
-        {!levelCaption && event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
+        {!headline && event.members?.length > 0 && <Party members={event.members} positions={encounter?.names} />}
       </div>
     </div>
   </article>;
@@ -169,12 +169,12 @@ function Scene({ event, roster }) {
 
 function TextMilestone({ event }) {
   const participants = event.hero?.name ?? event.members?.join(', ');
-  const levelCaption = legacyLevelCaption(event);
+  const headline = legacyCaption(event);
   return <article className="text-milestone">
     <EventTime event={event} />
     {event.dungeon && <p>{event.dungeon}</p>}
-    <h3>{levelCaption ?? event.title}</h3>
-    {!levelCaption && participants && <p>{participants}</p>}
+    <h3>{headline ?? event.title}</h3>
+    {!headline && participants && <p>{participants}</p>}
     {event.screenshot && <MilestoneScreenshot screenshot={event.screenshot} title={event.title} />}
   </article>;
 }

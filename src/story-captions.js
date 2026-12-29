@@ -150,9 +150,11 @@ export const rightCaptionScenes = new Set([
   'Lailah Primali/level/10',
 ]);
 
-export function legacyLevelCaption(event) {
-  if (event.kind === 'legacy' && event.id === 62005 && event.level === 60 &&
-      event.members?.length === 1 && event.members[0] === 'Chipson Bomfrey') {
+export function legacyCaption(event) {
+  if (event.kind !== 'legacy' || event.members?.length !== 1) return;
+  const [name] = event.members;
+  if (event.title === 'Explorer') return name + ' charts every corner of Azeroth';
+  if (event.id === 62005 && event.level === 60 && name === 'Chipson Bomfrey') {
     return 'Chipson Bomfrey reaches level 60';
   }
 }
