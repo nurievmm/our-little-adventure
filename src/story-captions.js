@@ -24,12 +24,11 @@ export const encounterCaptions = {
   },
   'excavation-relic-guardian-dec25': {
     title: 'The party defeats Relic Guardian',
-    captionSide: 'right',
     names: {
-      'Edou Khil': [29, 29],
-      'Graag Gogkhilghak': [14, 28],
-      'Hehehehe Hahahaha': [11, 86],
-      'Saar Oathwell': [42, 84],
+      'Edou Khil': [12, 39],
+      'Graag Gogkhilghak': [88, 88],
+      'Hehehehe Hahahaha': [76, 15],
+      'Saar Oathwell': [51, 74],
     },
   },
   'ragefire-1': {
